@@ -1,15 +1,23 @@
 // ── Fabrica de Bun — Service Worker ──────────────────────────────
-const CACHE_NAME = 'fabricadebun-v10';
+const CACHE_NAME = 'fabricadebun-v11';
 
 const PRECACHE_URLS = [
+  './',
   './index.html',
   './calculator-drojdie.html',
   './cozonac-calculator.html',
   './styles.css',
   './i18n.js',
+  './recipe-sheet.js',
+  './row-stepper.js',
+  './fonts/barlow-semi-condensed-500-latin.woff2',
+  './fonts/barlow-semi-condensed-500-latin-ext.woff2',
+  './fonts/barlow-semi-condensed-600-latin.woff2',
+  './fonts/barlow-semi-condensed-600-latin-ext.woff2',
+  './fonts/barlow-semi-condensed-700-latin.woff2',
+  './fonts/barlow-semi-condensed-700-latin-ext.woff2',
   './manifest.json',
   './icon.svg',
-  'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Serif:ital,wght@0,400;0,600;1,400&display=swap',
 ];
 
 // ── Install: pre-cache core assets ───────────────────────────────
@@ -54,7 +62,7 @@ self.addEventListener('fetch', event => {
         .catch(() => caches.match(event.request))
     );
   } else {
-    // Cache-first for everything else (fonts, icons, scripts)
+    // Cache-first for everything else (styles, icons, scripts)
     event.respondWith(
       caches.match(event.request).then(cached => {
         if (cached) return cached;

@@ -8,3 +8,5 @@ LICENSE
 *.md
 *.xlsx
 wrangler.jsonc
+check-*.mjs
+.impeccable

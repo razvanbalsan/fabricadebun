@@ -6,20 +6,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Running
 
-There is no build step, package manager, linter or test suite. Open `index.html` directly, or serve the folder when testing the service worker, offline mode or installation:
+There is no build step, package manager or linter. Open `index.html` directly, or serve the folder when testing the service worker, offline mode or installation:
 
     python3 -m http.server
 
 Pushing to `main` deploys to https://fabricadebun.ro through Cloudflare Workers Builds (Worker `fabricadebun`, configured in `wrangler.jsonc`). Every file in the repo is published unless `.assetsignore` excludes it. `html_handling` is `none` because the service worker precaches `.html` URLs and cannot serve redirected responses to navigations; `_redirects` therefore maps `/` to `index.html`.
 
-Validate changes manually: edge-case inputs, both languages, print preview (Cmd+P), and offline mode in DevTools. The cozonac calculator can be compared with its prototype, `calcul cozonaci.xlsx`.
+`node check-fermentation.mjs` checks the two-stage proofing maths of the yeast calculator. Validate everything else manually: edge-case inputs, both languages, print preview (Cmd+P), and offline mode in DevTools. The cozonac calculator can be compared with its prototype, `calcul cozonaci.xlsx`.
 
 ## Architecture
 
-Each page (`index.html`, `calculator-drojdie.html`, `cozonac-calculator.html`) holds its own markup, inline logic with inline event handlers, and a small page-specific `<style>`. Pages share two files:
+Each page (`index.html`, `calculator-drojdie.html`, `cozonac-calculator.html`) holds its own markup and inline logic with inline event handlers. Pages share these files:
 
-- `styles.css`: the design tokens (`:root`) and all shared components, print and responsive rules.
+- `styles.css`: the design tokens (`:root`) and all shared components, print and responsive rules. The font (Barlow Semi Condensed) is self-hosted in `fonts/` so it works offline.
+- `row-stepper.js`: marks the `.form-row` or `.acc-head` being edited and opens its large − and + buttons. They change the row's first editable number field by its `step` and fire an `input` event, so a new row needs no extra wiring.
 - `i18n.js`: the RO/EN dictionary and `window.i18n`. It must load synchronously in `<head>`, because the inline scripts call it immediately.
+- `recipe-sheet.js`: the printed one-page recipe of both calculators. Each calculator defines `buildRecipe()`; the sheet is rendered on `beforeprint`, so Cmd+P and the Print button give the same page.
 
 ### Service worker
 
@@ -30,6 +32,7 @@ Each page (`index.html`, `calculator-drojdie.html`, `cozonac-calculator.html`) h
 Romanian is the primary language and the fallback; preserve diacritics (`ă â î ș ț`). Every user-visible string needs `ro` and `en` entries in `DICT`.
 
 - Static markup: `data-i18n`, `data-i18n-ph`, `data-i18n-aria`, `data-i18n-title`.
+- Numbers shown as text: `i18n.decimal(text)` gives Romanian decimal commas; `setText` already applies it. Do not use it for input values.
 - Text generated in JS: `i18n.t(key)`, or `i18n.f(key, vars)` for `{placeholder}` strings. Pages must re-render this text in an `i18n.onChange` callback.
 
 ### Fermentation models
@@ -43,16 +46,18 @@ Check the research document before changing any constant.
 
 ### Calculation flow
 
+In `calculator-drojdie.html`, `showAnswer()` fills the yeast answer bar pinned to the bottom of the screen. The cozonac calculator has no such bar on purpose: all its ingredients are equally important.
+
 In `calculator-drojdie.html`, ingredient percentages of flour are the source of truth and gram fields are derived (`DUAL_FIELDS`, with `name` and `name-g` input ids). In simple mode, `calculate()` and `calculateSimpleYeast()` call each other; `_sfLock` prevents infinite recursion.
 
-In `cozonac-calculator.html`, the mutable `*Base` arrays hold recipe proportions that are scaled to the per-piece targets and piece counts. `onFermChange()` overwrites the yeast entry in `doughBase` and then rebuilds the tables, so a manual yeast edit lasts only until the next fermentation or count change.
+In `cozonac-calculator.html`, the mutable `*Base` arrays hold recipe proportions that are scaled to the per-piece targets and piece counts. `onFermChange()` overwrites the yeast entry in `doughBase` and then rebuilds the tables, so a manual yeast edit lasts only until the next fermentation or count change. Editing a final amount sets that group's `userScale`, which survives fermentation changes and resets when a count or per-piece target changes.
 
 ## Outdated documentation
 
 `.github/copilot-instructions.md` and `GEMINI.md` predate the current code. Where they conflict, follow the code:
 
 - Design tokens live only in `styles.css`, not in each HTML file.
-- The style is now a neutral slate palette with a coral accent and soft shadows, not thick borders with flat offset shadows.
+- The style is a ruled baker's formula table (flour white, ink, marker yellow, blue for selection), not cards with thick borders and flat offset shadows.
 - The UI is bilingual, not Romanian only.
 - The code converts active dry yeast to instant with ×0.75, not ×0.8.
-- `retete-curate.html` does not exist in this folder, though `styles.css` and `i18n.js` still contain its styles and strings.
+- `retete-curate.html` does not exist in this folder. Its styles and strings were removed from `styles.css` and `i18n.js`; commit `8ddf6a5` still has them.
