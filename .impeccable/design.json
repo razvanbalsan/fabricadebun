@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T10:38:18+00:00",
+  "title": "Design System: Fabrica de Bun",
+  "extensions": {
+    "colorMeta": {
+      "marker": {
+        "role": "primary",
+        "displayName": "Marker Yellow",
+        "canonical": "#FFD84D",
+        "tonalRamp": [
+          "oklch(15% 0.063 93)",
+          "oklch(27% 0.110 93)",
+          "oklch(38% 0.141 93)",
+          "oklch(50% 0.157 93)",
+          "oklch(61% 0.157 93)",
+          "oklch(72% 0.133 93)",
+          "oklch(84% 0.078 93)",
+          "oklch(95% 0.031 93)"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Selection Blue",
+        "canonical": "#1D5FBF",
+        "tonalRamp": [
+          "oklch(15% 0.066 259)",
+          "oklch(27% 0.115 259)",
+          "oklch(38% 0.148 259)",
+          "oklch(50% 0.165 259)",
+          "oklch(61% 0.165 259)",
+          "oklch(72% 0.140 259)",
+          "oklch(84% 0.082 259)",
+          "oklch(95% 0.033 259)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Flour White",
+        "canonical": "#FBFBF8",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(27% 0.003 106)",
+          "oklch(38% 0.004 106)",
+          "oklch(50% 0.004 106)",
+          "oklch(61% 0.004 106)",
+          "oklch(72% 0.003 106)",
+          "oklch(84% 0.002 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Rye Ink",
+        "canonical": "#17202B",
+        "tonalRamp": [
+          "oklch(15% 0.010 254)",
+          "oklch(27% 0.017 254)",
+          "oklch(38% 0.022 254)",
+          "oklch(50% 0.025 254)",
+          "oklch(61% 0.025 254)",
+          "oklch(72% 0.021 254)",
+          "oklch(84% 0.012 254)",
+          "oklch(95% 0.005 254)"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Rye Ink Hover",
+        "canonical": "#2B3848",
+        "tonalRamp": [
+          "oklch(15% 0.013 254)",
+          "oklch(27% 0.023 254)",
+          "oklch(38% 0.030 254)",
+          "oklch(50% 0.033 254)",
+          "oklch(61% 0.033 254)",
+          "oklch(72% 0.028 254)",
+          "oklch(84% 0.017 254)",
+          "oklch(95% 0.007 254)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#525C66",
+        "tonalRamp": [
+          "oklch(15% 0.008 248)",
+          "oklch(27% 0.014 248)",
+          "oklch(38% 0.018 248)",
+          "oklch(50% 0.021 248)",
+          "oklch(61% 0.021 248)",
+          "oklch(72% 0.017 248)",
+          "oklch(84% 0.010 248)",
+          "oklch(95% 0.004 248)"
+        ]
+      },
+      "on-ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink on Ink",
+        "canonical": "#C5CDD4",
+        "tonalRamp": [
+          "oklch(15% 0.005 244)",
+          "oklch(27% 0.009 244)",
+          "oklch(38% 0.012 244)",
+          "oklch(50% 0.013 244)",
+          "oklch(61% 0.013 244)",
+          "oklch(72% 0.011 244)",
+          "oklch(84% 0.007 244)",
+          "oklch(95% 0.003 244)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#C9CFCB",
+        "tonalRamp": [
+          "oklch(15% 0.003 157)",
+          "oklch(27% 0.006 157)",
+          "oklch(38% 0.008 157)",
+          "oklch(50% 0.009 157)",
+          "oklch(61% 0.009 157)",
+          "oklch(72% 0.007 157)",
+          "oklch(84% 0.004 157)",
+          "oklch(95% 0.002 157)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "#7C868C",
+        "tonalRamp": [
+          "oklch(15% 0.006 234)",
+          "oklch(27% 0.010 234)",
+          "oklch(38% 0.013 234)",
+          "oklch(50% 0.015 234)",
+          "oklch(61% 0.015 234)",
+          "oklch(72% 0.013 234)",
+          "oklch(84% 0.007 234)",
+          "oklch(95% 0.003 234)"
+        ]
+      },
+      "print-flour": {
+        "role": "print",
+        "displayName": "Print flour",
+        "canonical": "#E9B44C",
+        "tonalRamp": [
+          "oklch(15% 0.054 81)",
+          "oklch(27% 0.094 81)",
+          "oklch(38% 0.121 81)",
+          "oklch(50% 0.134 81)",
+          "oklch(61% 0.134 81)",
+          "oklch(72% 0.114 81)",
+          "oklch(84% 0.067 81)",
+          "oklch(95% 0.027 81)"
+        ]
+      },
+      "print-water": {
+        "role": "print",
+        "displayName": "Print water",
+        "canonical": "#3F8FD0",
+        "tonalRamp": [
+          "oklch(15% 0.050 246)",
+          "oklch(27% 0.088 246)",
+          "oklch(38% 0.113 246)",
+          "oklch(50% 0.125 246)",
+          "oklch(61% 0.125 246)",
+          "oklch(72% 0.107 246)",
+          "oklch(84% 0.063 246)",
+          "oklch(95% 0.025 246)"
+        ]
+      },
+      "print-milk": {
+        "role": "print",
+        "displayName": "Print milk",
+        "canonical": "#A9D3F2",
+        "tonalRamp": [
+          "oklch(15% 0.025 240)",
+          "oklch(27% 0.043 240)",
+          "oklch(38% 0.056 240)",
+          "oklch(50% 0.062 240)",
+          "oklch(61% 0.062 240)",
+          "oklch(72% 0.053 240)",
+          "oklch(84% 0.031 240)",
+          "oklch(95% 0.012 240)"
+        ]
+      },
+      "print-eggs": {
+        "role": "print",
+        "displayName": "Print eggs",
+        "canonical": "#F08A24",
+        "tonalRamp": [
+          "oklch(15% 0.065 59)",
+          "oklch(27% 0.113 59)",
+          "oklch(38% 0.146 59)",
+          "oklch(50% 0.162 59)",
+          "oklch(61% 0.162 59)",
+          "oklch(72% 0.137 59)",
+          "oklch(84% 0.081 59)",
+          "oklch(95% 0.032 59)"
+        ]
+      },
+      "print-fat": {
+        "role": "print",
+        "displayName": "Print fat",
+        "canonical": "#F9DC6B",
+        "tonalRamp": [
+          "oklch(15% 0.054 95)",
+          "oklch(27% 0.095 95)",
+          "oklch(38% 0.122 95)",
+          "oklch(50% 0.136 95)",
+          "oklch(61% 0.136 95)",
+          "oklch(72% 0.116 95)",
+          "oklch(84% 0.068 95)",
+          "oklch(95% 0.027 95)"
+        ]
+      },
+      "print-sugar": {
+        "role": "print",
+        "displayName": "Print sugar",
+        "canonical": "#F29CB7",
+        "tonalRamp": [
+          "oklch(15% 0.043 360)",
+          "oklch(27% 0.075 360)",
+          "oklch(38% 0.097 360)",
+          "oklch(50% 0.107 360)",
+          "oklch(61% 0.107 360)",
+          "oklch(72% 0.091 360)",
+          "oklch(84% 0.054 360)",
+          "oklch(95% 0.021 360)"
+        ]
+      },
+      "print-powdered-sugar": {
+        "role": "print",
+        "displayName": "Print powdered sugar",
+        "canonical": "#F8CBDA",
+        "tonalRamp": [
+          "oklch(15% 0.022 356)",
+          "oklch(27% 0.038 356)",
+          "oklch(38% 0.049 356)",
+          "oklch(50% 0.054 356)",
+          "oklch(61% 0.054 356)",
+          "oklch(72% 0.046 356)",
+          "oklch(84% 0.027 356)",
+          "oklch(95% 0.011 356)"
+        ]
+      },
+      "print-salt": {
+        "role": "print",
+        "displayName": "Print salt",
+        "canonical": "#7D8897",
+        "tonalRamp": [
+          "oklch(15% 0.010 256)",
+          "oklch(27% 0.018 256)",
+          "oklch(38% 0.023 256)",
+          "oklch(50% 0.026 256)",
+          "oklch(61% 0.026 256)",
+          "oklch(72% 0.022 256)",
+          "oklch(84% 0.013 256)",
+          "oklch(95% 0.005 256)"
+        ]
+      },
+      "print-yeast": {
+        "role": "print",
+        "displayName": "Print yeast",
+        "canonical": "#C23C3D",
+        "tonalRamp": [
+          "oklch(15% 0.068 24)",
+          "oklch(27% 0.119 24)",
+          "oklch(38% 0.154 24)",
+          "oklch(50% 0.171 24)",
+          "oklch(61% 0.171 24)",
+          "oklch(72% 0.145 24)",
+          "oklch(84% 0.085 24)",
+          "oklch(95% 0.034 24)"
+        ]
+      },
+      "print-poppy": {
+        "role": "print",
+        "displayName": "Print poppy",
+        "canonical": "#4B4E8C",
+        "tonalRamp": [
+          "oklch(15% 0.040 279)",
+          "oklch(27% 0.070 279)",
+          "oklch(38% 0.090 279)",
+          "oklch(50% 0.100 279)",
+          "oklch(61% 0.100 279)",
+          "oklch(72% 0.085 279)",
+          "oklch(84% 0.050 279)",
+          "oklch(95% 0.020 279)"
+        ]
+      },
+      "print-walnut": {
+        "role": "print",
+        "displayName": "Print walnut",
+        "canonical": "#9A6A3F",
+        "tonalRamp": [
+          "oklch(15% 0.034 62)",
+          "oklch(27% 0.060 62)",
+          "oklch(38% 0.077 62)",
+          "oklch(50% 0.085 62)",
+          "oklch(61% 0.085 62)",
+          "oklch(72% 0.072 62)",
+          "oklch(84% 0.043 62)",
+          "oklch(95% 0.017 62)"
+        ]
+      },
+      "print-cocoa": {
+        "role": "print",
+        "displayName": "Print cocoa",
+        "canonical": "#5A3423",
+        "tonalRamp": [
+          "oklch(15% 0.025 45)",
+          "oklch(27% 0.043 45)",
+          "oklch(38% 0.055 45)",
+          "oklch(50% 0.062 45)",
+          "oklch(61% 0.062 45)",
+          "oklch(72% 0.052 45)",
+          "oklch(84% 0.031 45)",
+          "oklch(95% 0.012 45)"
+        ]
+      },
+      "print-delight": {
+        "role": "print",
+        "displayName": "Print delight",
+        "canonical": "#D94F8A",
+        "tonalRamp": [
+          "oklch(15% 0.072 357)",
+          "oklch(27% 0.127 357)",
+          "oklch(38% 0.163 357)",
+          "oklch(50% 0.181 357)",
+          "oklch(61% 0.181 357)",
+          "oklch(72% 0.154 357)",
+          "oklch(84% 0.090 357)",
+          "oklch(95% 0.036 357)"
+        ]
+      },
+      "print-tint-dough": {
+        "role": "print",
+        "displayName": "Print tint dough",
+        "canonical": "#FFF6E0",
+        "tonalRamp": [
+          "oklch(15% 0.012 88)",
+          "oklch(27% 0.021 88)",
+          "oklch(38% 0.027 88)",
+          "oklch(50% 0.030 88)",
+          "oklch(61% 0.030 88)",
+          "oklch(72% 0.026 88)",
+          "oklch(84% 0.015 88)",
+          "oklch(95% 0.006 88)"
+        ]
+      },
+      "print-tint-poppy": {
+        "role": "print",
+        "displayName": "Print tint poppy",
+        "canonical": "#ECECF7",
+        "tonalRamp": [
+          "oklch(15% 0.006 286)",
+          "oklch(27% 0.010 286)",
+          "oklch(38% 0.013 286)",
+          "oklch(50% 0.015 286)",
+          "oklch(61% 0.015 286)",
+          "oklch(72% 0.013 286)",
+          "oklch(84% 0.007 286)",
+          "oklch(95% 0.003 286)"
+        ]
+      },
+      "print-tint-walnut": {
+        "role": "print",
+        "displayName": "Print tint walnut",
+        "canonical": "#F6ECE2",
+        "tonalRamp": [
+          "oklch(15% 0.007 68)",
+          "oklch(27% 0.012 68)",
+          "oklch(38% 0.015 68)",
+          "oklch(50% 0.017 68)",
+          "oklch(61% 0.017 68)",
+          "oklch(72% 0.015 68)",
+          "oklch(84% 0.009 68)",
+          "oklch(95% 0.003 68)"
+        ]
+      },
+      "print-tint-delight": {
+        "role": "print",
+        "displayName": "Print tint delight",
+        "canonical": "#FCE8F1",
+        "tonalRamp": [
+          "oklch(15% 0.010 349)",
+          "oklch(27% 0.017 349)",
+          "oklch(38% 0.022 349)",
+          "oklch(50% 0.025 349)",
+          "oklch(61% 0.025 349)",
+          "oklch(72% 0.021 349)",
+          "oklch(84% 0.012 349)",
+          "oklch(95% 0.005 349)"
+        ]
+      },
+      "print-stage-room": {
+        "role": "print",
+        "displayName": "Print stage room",
+        "canonical": "#FBD98A",
+        "tonalRamp": [
+          "oklch(15% 0.042 87)",
+          "oklch(27% 0.073 87)",
+          "oklch(38% 0.094 87)",
+          "oklch(50% 0.105 87)",
+          "oklch(61% 0.105 87)",
+          "oklch(72% 0.089 87)",
+          "oklch(84% 0.052 87)",
+          "oklch(95% 0.021 87)"
+        ]
+      },
+      "print-stage-room-text": {
+        "role": "print",
+        "displayName": "Print stage room text",
+        "canonical": "#4A3200",
+        "tonalRamp": [
+          "oklch(15% 0.028 79)",
+          "oklch(27% 0.049 79)",
+          "oklch(38% 0.063 79)",
+          "oklch(50% 0.070 79)",
+          "oklch(61% 0.070 79)",
+          "oklch(72% 0.059 79)",
+          "oklch(84% 0.035 79)",
+          "oklch(95% 0.014 79)"
+        ]
+      },
+      "print-stage-fridge": {
+        "role": "print",
+        "displayName": "Print stage fridge",
+        "canonical": "#BFDFF7",
+        "tonalRamp": [
+          "oklch(15% 0.019 241)",
+          "oklch(27% 0.033 241)",
+          "oklch(38% 0.043 241)",
+          "oklch(50% 0.047 241)",
+          "oklch(61% 0.047 241)",
+          "oklch(72% 0.040 241)",
+          "oklch(84% 0.024 241)",
+          "oklch(95% 0.009 241)"
+        ]
+      },
+      "print-stage-fridge-text": {
+        "role": "print",
+        "displayName": "Print stage fridge text",
+        "canonical": "#0F3554",
+        "tonalRamp": [
+          "oklch(15% 0.028 247)",
+          "oklch(27% 0.049 247)",
+          "oklch(38% 0.063 247)",
+          "oklch(50% 0.070 247)",
+          "oklch(61% 0.070 247)",
+          "oklch(72% 0.059 247)",
+          "oklch(84% 0.035 247)",
+          "oklch(95% 0.014 247)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home page title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home page entries."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "row-label": {
+        "displayName": "Row Label",
+        "purpose": "Ingredient and setting names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column heads and summary captions."
+      },
+      "figure-percent": {
+        "displayName": "Percent Figure",
+        "purpose": "Percent column of a formula row."
+      },
+      "figure-grams": {
+        "displayName": "Gram Figure",
+        "purpose": "Gram column of a formula row."
+      },
+      "figure-editing": {
+        "displayName": "Edited Gram Figure",
+        "purpose": "Grams in the row being edited."
+      },
+      "figure-answer": {
+        "displayName": "Answer Figure",
+        "purpose": "Pinned yeast answer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-active",
+        "value": "inset 0 -4px 0 #1D5FBF",
+        "purpose": "Active tab underline, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Tabs, switch, chevron and stepper at 0.2s; install banner at 0.25s."
+      },
+      {
+        "name": "press",
+        "value": "scale(.97)",
+        "purpose": "Pressed ink buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "max-width: 370px"
+      },
+      {
+        "name": "compact-header",
+        "value": "max-width: 600px"
+      },
+      {
+        "name": "two-column",
+        "value": "min-width: 960px"
+      },
+      {
+        "name": "short",
+        "value": "max-height: 480px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink button with yellow lettering, used for printing.",
+      "html": "<button class=\"ds-btn\">Printează rețeta</button>",
+      "css": ".ds-btn { width: 100%; min-height: 64px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--ink); color: var(--marker); font: 700 24px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; cursor: pointer; } .ds-btn:hover { background: #2B3848; } .ds-btn:active { transform: scale(.97); } .ds-btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    },
+    {
+      "name": "Edited Formula Row",
+      "kind": "custom",
+      "refersTo": "formula-row-editing",
+      "description": "Signature row: yellow while edited, with large step buttons.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-name\">Apă (hidratare)</span><input class=\"ds-row-pct\" type=\"number\" value=\"65\" aria-label=\"Apă %\"><input class=\"ds-row-g\" type=\"number\" value=\"325\" aria-label=\"Apă g\"><div class=\"ds-row-steps\"><button>− 1 %</button><button>+ 1 %</button></div></div>",
+      "css": ".ds-row { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); display: grid; grid-template-columns: 1fr 72px 116px; align-items: end; gap: 0 10px; padding: 14px 18px; background: var(--marker); border-top: 1px solid var(--ink); } .ds-row-name { align-self: center; font-size: 23px; font-weight: 600; line-height: 1.12; } .ds-row input { width: 100%; min-width: 0; height: 52px; padding: 0; border: 0; border-bottom: 2px solid var(--field-line); border-radius: 0; background: transparent; color: inherit; text-align: right; font-family: inherit; font-variant-numeric: inherit; appearance: textfield; -moz-appearance: textfield; border-bottom-color: var(--ink); } .ds-row input:focus { outline: 0; border-bottom-width: 4px; } .ds-row .ds-row-pct { font-size: 27px; font-weight: 600; } .ds-row .ds-row-g { font-size: 46px; font-weight: 700; } .ds-row-steps { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; } .ds-row button { min-height: 64px; border: 0; border-radius: 6px; background: var(--ink); color: var(--marker); font: 700 28px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; cursor: pointer; } .ds-row button:hover { background: #2B3848; } .ds-row button:active { transform: scale(.97); } .ds-row button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    },
+    {
+      "name": "Gram Field",
+      "kind": "input",
+      "refersTo": "field-grams",
+      "description": "Editable value marked by an underline.",
+      "html": "<input class=\"ds-field\" type=\"number\" value=\"500\" aria-label=\"Făină g\">",
+      "css": ".ds-field { width: 116px; height: 52px; padding: 0; font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); border: 0; border-bottom: 2px solid var(--field-line); border-radius: 0; background: transparent; color: inherit; text-align: right; font-family: inherit; font-variant-numeric: inherit; appearance: textfield; -moz-appearance: textfield; font-size: 35px; font-weight: 700; } .ds-field:focus { outline: 0; border-bottom: 4px solid var(--blue); }"
+    },
+    {
+      "name": "Counter",
+      "kind": "input",
+      "refersTo": "button-primary",
+      "description": "Piece count; a button at its limit turns grey.",
+      "html": "<div class=\"ds-counter\"><button aria-label=\"Scade\" aria-disabled=\"true\">−</button><span>1</span><button aria-label=\"Crește\">+</button></div>",
+      "css": ".ds-counter { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); display: inline-grid; grid-template-columns: 56px 56px 56px; align-items: center; text-align: center; font-size: 35px; font-weight: 700; } .ds-counter button { height: 56px; border: 0; border-radius: 6px; background: var(--ink); color: var(--marker); font: 700 32px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; cursor: pointer; } .ds-counter button:hover { background: #2B3848; } .ds-counter button:active { transform: scale(.97); } .ds-counter button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; } .ds-counter button[aria-disabled=\"true\"] { background: var(--rule); color: var(--ink-2); cursor: default; transform: none; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Switches between levels or calculation modes.",
+      "html": "<div class=\"ds-tabs\" role=\"group\" aria-label=\"Nivel\"><button aria-pressed=\"true\">Simplu</button><button aria-pressed=\"false\">Științific</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 26px; padding: 0 18px; border-bottom: 1px solid var(--rule); } .ds-tabs button { min-height: 54px; padding: 0; border: 0; background: none; color: var(--ink-2); font: 600 21px 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; cursor: pointer; box-shadow: inset 0 0 0 var(--blue); transition: box-shadow .2s var(--ease); } .ds-tabs button[aria-pressed=\"true\"] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--blue); } .ds-tabs button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "switch-on",
+      "description": "Turns a setting on; blue when on.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Fermentare la frigider\"><span></span></button>",
+      "css": ".ds-switch { width: 68px; height: 38px; padding: 4px; border: 2px solid var(--ink); border-radius: 19px; background: var(--blue); cursor: pointer; } .ds-switch span { display: block; width: 26px; height: 26px; border-radius: 50%; background: var(--ground); transform: translateX(30px); } .ds-switch:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    },
+    {
+      "name": "Home Entry",
+      "kind": "nav",
+      "refersTo": "home-entry",
+      "description": "Full-width ruled link to a calculator.",
+      "html": "<a class=\"ds-entry\" href=\"#\"><span class=\"ds-entry-title\">Calculator Drojdie</span><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-entry { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 24px 18px 28px; border-block: 3px solid var(--ink); text-decoration: none; transition: background .15s; } .ds-entry-title { font-size: 36px; font-weight: 700; line-height: 1.05; } .ds-entry:hover, .ds-entry:active { background: var(--marker); } .ds-entry:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }"
+    },
+    {
+      "name": "Pinned Yeast Answer",
+      "kind": "custom",
+      "refersTo": "answer",
+      "description": "Yeast calculator only; fixed to the bottom of the screen.",
+      "html": "<div class=\"ds-answer\"><p>Drojdie uscată (ADY)<small>3,29%</small></p><strong>16,4 g</strong></div>",
+      "css": ".ds-answer { font-family: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 108px; padding: 0 18px; background: var(--ink); color: var(--ground); } .ds-answer p { margin: 0; font-size: 23px; font-weight: 600; line-height: 1.15; } .ds-answer small { display: block; margin-top: 3px; font-size: 20px; color: var(--on-ink-2); } .ds-answer strong { font-size: 56px; font-weight: 700; line-height: 1; color: var(--marker); white-space: nowrap; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Baker's Formula",
+    "overview": "The app is one printed formula table that can be operated with a thumb: name, percent, grams, separated by rules. It is made to be read at arm's length and worked with floury hands, so figures are large, targets are generous and nothing competes with the numbers.\n\nEverything sits on one flour-white sheet. Structure comes from ink rules and type weight, not from boxes. The signature moment is the edited row: it turns marker yellow, its gram figure grows, and two full-width minus and plus buttons open beneath it.",
+    "keyCharacteristics": [
+      "Ruled rows on a single ground, no card boxes or shadows",
+      "One condensed typeface, with grams as the largest figure in each row",
+      "Marker yellow for the row in hand, blue for the chosen state",
+      "Ink buttons with yellow lettering",
+      "A deliberately colourful printed recipe"
+    ],
+    "rules": [
+      {
+        "name": "The Marker Rule",
+        "body": "Yellow always meets ink: ink text on yellow, or yellow text on ink. Never set yellow text on the light ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Means Chosen Rule",
+        "body": "Blue shows selection or focus. It is not a button fill or a decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Colourful Print Rule",
+        "body": "The printed recipe deliberately keeps its own ingredient colours. Do not reduce it to the screen palette, and do not bring its colours onto the screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grams Lead Rule",
+        "body": "In a formula row, grams are larger and heavier than the percent beside them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Aligned Figures Rule",
+        "body": "Figures use lining, tabular numerals and align right, so columns can be read down.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** build new settings as ruled rows with the label on the left and the value on the right.",
+      "**Do** keep touch targets at least 48px high and screen text at least 17px.",
+      "**Do** keep text contrast at 4.5:1 or higher.",
+      "**Do** use the shared tokens in `styles.css` for new screen styles.",
+      "**Do** check Romanian labels at 320px wide."
+    ],
+    "donts": [
+      "**Don't** put sections in card boxes or add drop shadows.",
+      "**Don't** put values in boxed inputs; the underline marks an editable value.",
+      "**Don't** pin an answer in the cozonac calculator or make one of its ingredients more prominent than the others.",
+      "**Don't** recolour the printed recipe to match the screen palette."
+    ]
+  }
+}

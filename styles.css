@@ -483,6 +483,10 @@ button {
   border-top-color: var(--ink);
 }
 
+.is-editing:has(.formula-cols) > .form-label {
+  transform: translateY(10px);
+}
+
 .is-editing .num {
   border-bottom-color: var(--ink);
 }
