@@ -1,0 +1,43 @@
+{
+  "name": "Fabrica de Bun",
+  "short_name": "FabricadeBun",
+  "description": "Instrumente simple și utile pentru viața de zi cu zi, create cu grijă.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFBFF",
+  "theme_color": "#9B3E5B",
+  "orientation": "portrait-primary",
+  "lang": "ro",
+  "categories": ["utilities", "food", "productivity"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calculator Drojdie",
+      "short_name": "Drojdie",
+      "description": "Calculează timpul de dospire al aluatului",
+      "url": "/calculator-drojdie.html",
+      "icons": [{ "src": "icon.svg", "sizes": "any" }]
+    },
+    {
+      "name": "Calculator Cozonaci",
+      "short_name": "Cozonaci",
+      "description": "Calculează rețeta de cozonac",
+      "url": "/cozonac-calculator.html",
+      "icons": [{ "src": "icon.svg", "sizes": "any" }]
+    }
+  ],
+  "screenshots": []
+}

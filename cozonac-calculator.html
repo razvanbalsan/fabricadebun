@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Cozonaci — Fabrica de Bun</title>
+  <meta name="theme-color" content="#FF6B6C" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Cozonaci" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js"></script>
+  <style>
+    :root { --print-title: 'Fabrica de Bun — Calculator Cozonaci'; }
+  </style>
+</head>
+
+<body data-i18n-title="cz.docTitle">
+
+  <header class="app-bar">
+    <a href="index.html" class="back-btn" aria-label="Înapoi la meniu" data-i18n-aria="common.back">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+      </svg>
+    </a>
+    <h1 class="app-bar-title" data-i18n="cz.appTitle">Calculator Cozonaci</h1>
+  </header>
+
+  <main class="page">
+
+    <!-- ── Piece Counter ─────────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-text">
+          <div class="card-header-label" data-i18n="cz.cfg.eyebrow">Configurare</div>
+          <h2 class="card-header-title" data-i18n="cz.cfg.title">Număr de cozonaci</h2>
+        </div>
+        <div class="card-header-fig">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--c-primary)">
+            <path
+              d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+          </svg>
+        </div>
+      </div>
+      <div class="piece-grid">
+        <div class="piece-card">
+          <div class="piece-label" data-i18n="cz.piece.poppy">Cu Mac</div>
+          <div class="counter">
+            <button onclick="changeCount('mac', -1)" aria-label="Scade mac">−</button>
+            <input type="number" id="cnt-mac" value="0" min="0" max="20" onchange="onCountChange()"
+              oninput="onCountChange()" />
+            <button onclick="changeCount('mac', 1)" aria-label="Creste mac">+</button>
+          </div>
+          <div class="piece-total" id="dough-mac-g">—</div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-label" data-i18n="cz.piece.walnut">Cu Nucă</div>
+          <div class="counter">
+            <button onclick="changeCount('nuca', -1)" aria-label="Scade nuca">−</button>
+            <input type="number" id="cnt-nuca" value="0" min="0" max="20" onchange="onCountChange()"
+              oninput="onCountChange()" />
+            <button onclick="changeCount('nuca', 1)" aria-label="Creste nuca">+</button>
+          </div>
+          <div class="piece-total" id="dough-nuca-g">—</div>
+        </div>
+        <div class="piece-card">
+          <div class="piece-label" data-i18n="cz.piece.delight">Cu Rahat</div>
+          <div class="counter">
+            <button onclick="changeCount('rahat', -1)" aria-label="Scade rahat">−</button>
+            <input type="number" id="cnt-rahat" value="0" min="0" max="20" onchange="onCountChange()"
+              oninput="onCountChange()" />
+            <button onclick="changeCount('rahat', 1)" aria-label="Creste rahat">+</button>
+          </div>
+          <div class="piece-total" id="dough-rahat-g">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Summary bar ───────────────────────────────────────────── -->
+    <div class="summary-bar">
+      <div class="s-item">
+        <div class="s-label" data-i18n="cz.sum.pieces">Cozonaci</div>
+        <div class="s-value" id="sum-total">0</div>
+      </div>
+      <div class="s-item">
+        <div class="s-label" data-i18n="cz.sum.dough">Aluat</div>
+        <div class="s-value" id="sum-dough">—</div>
+      </div>
+      <div class="s-item">
+        <div class="s-label" data-i18n="cz.sum.poppy">Mac</div>
+        <div class="s-value" id="sum-mac-fill">—</div>
+      </div>
+      <div class="s-item">
+        <div class="s-label" data-i18n="cz.sum.walnut">Nucă</div>
+        <div class="s-value" id="sum-nuca-fill">—</div>
+      </div>
+      <div class="s-item">
+        <div class="s-label" data-i18n="cz.sum.delight">Rahat</div>
+        <div class="s-value" id="sum-rahat-fill">—</div>
+      </div>
+    </div>
+
+    <!-- ── Base Proportions ──────────────────────────────────────── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-text">
+          <div class="card-header-label" data-i18n="cz.base.eyebrow">Ingrediente</div>
+          <h2 class="card-header-title" data-i18n="cz.base.title">Proporții de bază</h2>
+        </div>
+        <div class="card-header-fig">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--c-primary)">
+            <path
+              d="M13 5c0-1.1-.9-2-2-2S9 3.9 9 5H4v2h1l1 9H8c0 1.1.9 2 2 2s2-.9 2-2h2l1-9h1V5h-5zm-3 11c-.55 0-1-.45-1-1h2c0 .55-.45 1-1 1zm1-3H9l-.67-6h5.34L13 13z" />
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- Accordion: Aluat -->
+        <div class="accordion" id="acc-dough">
+          <button class="acc-trigger" onclick="toggleAcc('acc-dough')">
+            <span class="acc-header-left" data-i18n="cz.acc.dough">Aluat</span>
+            <span class="acc-header-right">
+              <div class="acc-base-wrap" onclick="event.stopPropagation()">
+                <span data-i18n="cz.base">Bază</span>
+                <div class="field-wrap">
+                  <input class="field-input" type="number" id="base-dough-target" value="500" min="100" max="2000"
+                    oninput="onBaseTargetChange('dough')" />
+                  <span class="field-suffix">g</span>
+                </div>
+              </div>
+              <span class="acc-chevron">▾</span>
+            </span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <table class="ing-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cz.tbl.ingredient">Ingredient</th>
+                    <th data-i18n="cz.tbl.amount">Cantitate</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="base-dough-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion: Mac -->
+        <div class="accordion" id="acc-mac">
+          <button class="acc-trigger" onclick="toggleAcc('acc-mac')">
+            <span class="acc-header-left" data-i18n="cz.acc.poppy">Umplutură Mac</span>
+            <span class="acc-header-right">
+              <div class="acc-base-wrap" onclick="event.stopPropagation()">
+                <span data-i18n="cz.base">Bază</span>
+                <div class="field-wrap">
+                  <input class="field-input" type="number" id="base-mac-target" value="300" min="50" max="1000"
+                    oninput="onBaseTargetChange('mac')" />
+                  <span class="field-suffix">g</span>
+                </div>
+              </div>
+              <span class="acc-chevron">▾</span>
+            </span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <table class="ing-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cz.tbl.ingredient">Ingredient</th>
+                    <th data-i18n="cz.tbl.amount">Cantitate</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="base-mac-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion: Nuca -->
+        <div class="accordion" id="acc-nuca">
+          <button class="acc-trigger" onclick="toggleAcc('acc-nuca')">
+            <span class="acc-header-left" data-i18n="cz.acc.walnut">Umplutură Nucă</span>
+            <span class="acc-header-right">
+              <div class="acc-base-wrap" onclick="event.stopPropagation()">
+                <span data-i18n="cz.base">Bază</span>
+                <div class="field-wrap">
+                  <input class="field-input" type="number" id="base-nuca-target" value="300" min="50" max="1000"
+                    oninput="onBaseTargetChange('nuca')" />
+                  <span class="field-suffix">g</span>
+                </div>
+              </div>
+              <span class="acc-chevron">▾</span>
+            </span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <table class="ing-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cz.tbl.ingredient">Ingredient</th>
+                    <th data-i18n="cz.tbl.amount">Cantitate</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="base-nuca-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion: Rahat -->
+        <div class="accordion" id="acc-rahat">
+          <button class="acc-trigger" onclick="toggleAcc('acc-rahat')">
+            <span class="acc-header-left" data-i18n="cz.acc.delight">Umplutură Rahat</span>
+            <span class="acc-header-right">
+              <div class="acc-base-wrap" onclick="event.stopPropagation()">
+                <span data-i18n="cz.base">Bază</span>
+                <div class="field-wrap">
+                  <input class="field-input" type="number" id="base-rahat-target" value="300" min="50" max="1000"
+                    oninput="onBaseTargetChange('rahat')" />
+                  <span class="field-suffix">g</span>
+                </div>
+              </div>
+              <span class="acc-chevron">▾</span>
+            </span>
+          </button>
+          <div class="acc-body">
+            <div class="acc-body-inner">
+              <table class="ing-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="cz.tbl.ingredient">Ingredient</th>
+                    <th data-i18n="cz.tbl.amount">Cantitate</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="base-rahat-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Fermentation / Yeast Calculator ──────────────────────── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-text">
+          <div class="card-header-label" data-i18n="cz.ferm.eyebrow">Fermentare</div>
+          <h2 class="card-header-title" data-i18n="cz.ferm.title">Calculator Drojdie</h2>
+        </div>
+        <div class="card-header-fig">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--c-primary)">
+            <path
+              d="M15 13V5c0-1.66-1.34-3-3-3S9 3.34 9 5v8c-1.21.91-2 2.37-2 4 0 2.76 2.24 5 5 5s5-2.24 5-5c0-1.63-.79-3.09-2-4zm-4-8c0-.55.45-1 1-1s1 .45 1 1h-1v1h1v2h-1v1h1v2h-2V5z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="switch-row">
+        <div>
+          <div class="switch-row-label" data-i18n="cz.cold.label">Fermentare la frigider</div>
+          <div class="switch-row-sub" data-i18n="cz.cold.sub">Optimizează cantitatea pentru dospire la rece</div>
+        </div>
+        <div class="ill-switch" id="sw-cold" onclick="toggleSwitch()">
+          <input type="checkbox" id="cold-toggle" checked onchange="onFermChange()" style="display:none">
+          <div class="ill-switch-handle"></div>
+        </div>
+      </div>
+
+      <div class="yeast-type-row">
+        <div>
+          <div class="yeast-type-label" data-i18n="cz.yeastType.label">Tip drojdie</div>
+          <div class="yeast-type-sub" data-i18n="cz.yeastType.sub">Alege tipul de drojdie folosit</div>
+        </div>
+        <select class="yeast-select" id="yeast-type" onchange="onFermChange()">
+          <option value="idy" data-i18n="cz.opt.idy">Uscată instantă (IDY)</option>
+          <option value="ady" data-i18n="cz.opt.ady">Uscată activă (ADY)</option>
+          <option value="cy" data-i18n="cz.opt.cy">Proaspătă (CY)</option>
+        </select>
+      </div>
+
+      <div class="ferm-stages">
+        <div class="ferm-stage" id="ferm-cold-stage">
+          <div class="ferm-stage-title" data-i18n="cz.stage.fridge">Frigider</div>
+          <div class="ferm-input-row">
+            <div class="ferm-input-group">
+              <span class="ferm-input-label" data-i18n="cz.lbl.temp">Temp.</span>
+              <div class="field-wrap">
+                <input class="field-input" type="number" id="cold-temp" value="4" oninput="onFermChange()">
+                <span class="field-suffix">°C</span>
+              </div>
+            </div>
+            <div class="ferm-input-group">
+              <span class="ferm-input-label" data-i18n="cz.lbl.time">Timp</span>
+              <div class="field-wrap">
+                <input class="field-input" type="number" id="cold-hours" value="24" oninput="onFermChange()">
+                <span class="field-suffix">h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ferm-stage">
+          <div class="ferm-stage-title" data-i18n="cz.stage.room">Cameră</div>
+          <div class="ferm-input-row">
+            <div class="ferm-input-group">
+              <span class="ferm-input-label" data-i18n="cz.lbl.temp">Temp.</span>
+              <div class="field-wrap">
+                <input class="field-input" type="number" id="room-temp" value="22" oninput="onFermChange()">
+                <span class="field-suffix">°C</span>
+              </div>
+            </div>
+            <div class="ferm-input-group">
+              <span class="ferm-input-label" data-i18n="cz.lbl.time">Timp</span>
+              <div class="field-wrap">
+                <input class="field-input" type="number" id="room-hours" value="3" step="0.5" oninput="onFermChange()">
+                <span class="field-suffix">h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="yeast-result">
+        <div class="yeast-result-item">
+          <div class="yeast-result-value" id="yeast-pct">—</div>
+          <div class="yeast-result-label" id="yeast-pct-label">% făină (IDY)</div>
+        </div>
+        <div class="yeast-result-item">
+          <div class="yeast-result-value" id="yeast-per-coz">—</div>
+          <div class="yeast-result-label" id="yeast-per-coz-label">g / buc</div>
+        </div>
+        <div class="yeast-result-item">
+          <div class="yeast-result-value" id="yeast-total-g">—</div>
+          <div class="yeast-result-label" id="yeast-total-label">g total</div>
+        </div>
+      </div>
+      <div class="ferm-equiv-note" id="ferm-equiv-note"></div>
+    </div>
+
+    <!-- ── Final Calculation ──────────────────────────────────────── -->
+    <div class="card" id="final-results-card">
+      <div class="card-header">
+        <div class="card-header-text">
+          <div class="card-header-label" data-i18n="cz.final.eyebrow">Rezultat</div>
+          <h2 class="card-header-title" data-i18n="cz.final.title">Calcul final</h2>
+        </div>
+        <div class="card-header-fig">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="var(--c-primary)">
+            <path
+              d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7.5 18c-.83 0-1.5-.67-1.5-1.5S6.67 15 7.5 15s1.5.67 1.5 1.5S8.33 18 7.5 18zm0-9C6.67 9 6 8.33 6 7.5S6.67 6 7.5 6 9 6.67 9 7.5 8.33 9 7.5 9zm4.5 4.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-4.5c-.83 0-1.5-.67-1.5-1.5S11.17 6 12 6s1.5.67 1.5 1.5S12.83 9 12 9zm4.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-4.5c-.83 0-1.5-.67-1.5-1.5S15.67 9 16.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm0-4.5c-.83 0-1.5-.67-1.5-1.5S15.67 6 16.5 6s1.5.67 1.5 1.5S17.33 9 16.5 9z" />
+          </svg>
+        </div>
+      </div>
+      <div class="card-body">
+        <button class="btn-print" onclick="printResults()">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" />
+          </svg>
+          <span data-i18n="cz.print">Printează rețeta</span>
+        </button>
+
+        <div class="section-label" data-i18n="cz.section.dough">Aluat total</div>
+        <div id="calc-dough"></div>
+
+        <div id="calc-mac-section">
+          <div class="section-label" data-i18n="cz.section.poppy">Umplutură Mac</div>
+          <div id="calc-mac"></div>
+        </div>
+
+        <div id="calc-nuca-section">
+          <div class="section-label" data-i18n="cz.section.walnut">Umplutură Nucă</div>
+          <div id="calc-nuca"></div>
+        </div>
+
+        <div id="calc-rahat-section">
+          <div class="section-label" data-i18n="cz.section.delight">Umplutură Rahat</div>
+          <div id="calc-rahat"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    // ─────────────────────────────────────────────────────────────────
+    // DATA MODEL
+    // ─────────────────────────────────────────────────────────────────
+    let doughBase = [
+      { key: 'faina', label: 'Făină', value: 500 },
+      { key: 'lapte', label: 'Lapte', value: 100 },
+      { key: 'oua', label: 'Ouă', value: 200 },
+      { key: 'unt', label: 'Unt', value: 125 },
+      { key: 'zahar', label: 'Zahăr', value: 50 },
+      { key: 'sare', label: 'Sare', value: 7.18 },
+      { key: 'drojdie', label: 'Drojdie', value: 5.39 },
+    ];
+
+    let macBase = [
+      { key: 'mac', label: 'Mac', value: 300 },
+      { key: 'zahar', label: 'Zahăr', value: 130 },
+      { key: 'lapte', label: 'Lapte', value: 150 },
+    ];
+
+    let nucaBase = [
+      { key: 'nuca', label: 'Nucă', value: 500 },
+      { key: 'zaharPudra', label: 'Zahăr pudră', value: 200 },
+      { key: 'oua', label: 'Ouă', value: 200 },
+      { key: 'cacao', label: 'Cacao', value: 50 },
+    ];
+
+    let rahatBase = [
+      { key: 'rahat', label: 'Rahat', value: 300 },
+    ];
+
+    let DOUGH_PER_COZONAC = 500;
+    let FILL_MAC_PER_COZONAC = 300;
+    let FILL_NUCA_PER_COZONAC = 300;
+    let FILL_RAHAT_PER_COZONAC = 300;
+
+    // ─────────────────────────────────────────────────────────────────
+    // FERMENTATION MODEL
+    // ─────────────────────────────────────────────────────────────────
+    const T_REF = 21;
+    const TEMP_DOUBLE = 8;
+    const K_ENRICHED = 3.5;
+    const ADY_LAG_H = 0.25; // 15-minute activation lag for active dry yeast
+
+    // Multiply IDY grams by this factor to get grams of the selected yeast type
+    const YEAST_CONV   = { idy: 1.0, ady: 1 / 0.75, cy: 1 / 0.33 };
+    const YEAST_LABELS = { idy: 'cz.yl.idy', ady: 'cz.yl.ady', cy: 'cz.yl.cy' };
+    const YEAST_SHORT  = { idy: 'IDY', ady: 'ADY', cy: 'CY' };
+
+    // Map internal ingredient keys → i18n keys for translated table labels.
+    const ING_I18N = {
+      faina: 'ing.flour', lapte: 'ing.milk', oua: 'ing.eggs', unt: 'ing.butter',
+      zahar: 'ing.sugar', sare: 'ing.salt', mac: 'ing.poppy', nuca: 'ing.walnut',
+      cacao: 'ing.cocoa', rahat: 'ing.delight', zaharPudra: 'ing.powderedSugar'
+    };
+    let currentYeastType = 'idy';
+    function ingLabel(item) {
+      if (item.key === 'drojdie') return i18n.t(YEAST_LABELS[currentYeastType] || 'ing.yeast');
+      return ING_I18N[item.key] ? i18n.t(ING_I18N[item.key]) : item.label;
+    }
+
+    function rfr(tempC) { return Math.pow(2, (tempC - T_REF) / TEMP_DOUBLE); }
+
+    function calcYeast(coldTemp, coldHours, roomTemp, roomHours, coldEnabled) {
+      let equivHours = roomHours * rfr(roomTemp);
+      if (coldEnabled) equivHours += coldHours * rfr(coldTemp);
+      equivHours = Math.max(0.5, equivHours);
+      const pct = K_ENRICHED / equivHours;
+      return { pct, equivHours };
+    }
+
+    function onFermChange() {
+      const coldEnabled = document.getElementById('cold-toggle').checked;
+      const coldTemp    = parseFloat(document.getElementById('cold-temp').value)  || 4;
+      const coldHours   = parseFloat(document.getElementById('cold-hours').value) || 24;
+      const roomTemp    = parseFloat(document.getElementById('room-temp').value)  || 22;
+      const roomHours   = parseFloat(document.getElementById('room-hours').value) || 3;
+      const yeastType   = document.getElementById('yeast-type').value;
+      currentYeastType  = yeastType;
+
+      document.getElementById('ferm-cold-stage').classList.toggle('disabled', !coldEnabled);
+      document.getElementById('sw-cold').classList.toggle('on', coldEnabled);
+
+      // ADY has a 15-min lag at room temp before becoming active — subtract from effective room time
+      const effectiveRoomHours = yeastType === 'ady'
+        ? Math.max(0, roomHours - ADY_LAG_H)
+        : roomHours;
+
+      const { pct: yeastPctIDY, equivHours } = calcYeast(coldTemp, coldHours, roomTemp, effectiveRoomHours, coldEnabled);
+
+      // IDY-equivalent grams (base for all conversions)
+      const drojdieIdx = doughBase.findIndex(i => i.key === 'drojdie');
+      const flourIdx   = doughBase.findIndex(i => i.key === 'faina');
+      const sumWithoutYst = doughBase.reduce((s, i, idx) => idx !== drojdieIdx ? s + i.value : s, 0);
+      const flourNorm     = (doughBase[flourIdx].value / (sumWithoutYst + doughBase[drojdieIdx].value)) * DOUGH_PER_COZONAC;
+      const yeastGIDY     = yeastPctIDY / 100 * flourNorm;
+
+      // Convert to selected yeast type
+      const conv       = YEAST_CONV[yeastType];
+      const yeastGConv = yeastGIDY * conv;
+
+      const nTotal = countMac() + countNuca() + countRahat();
+      const short  = YEAST_SHORT[yeastType];
+
+      document.getElementById('yeast-pct').textContent         = (yeastPctIDY * conv).toFixed(2) + '%';
+      document.getElementById('yeast-pct-label').textContent     = i18n.f('cz.pctFlour', { s: short });
+      document.getElementById('yeast-per-coz').textContent     = fmt(yeastGConv) + ' g';
+      document.getElementById('yeast-total-g').textContent     = fmt(yeastGConv * Math.max(1, nTotal)) + ' g';
+      document.getElementById('yeast-per-coz-label').textContent = i18n.f('cz.gPerPiece', { s: short });
+      document.getElementById('yeast-total-label').textContent   = i18n.f('cz.gTotal', { s: short });
+
+      let note = i18n.f('cz.equivNote', { t: T_REF, h: equivHours.toFixed(1) });
+      if (yeastType === 'ady') note += '  ·  ' + i18n.t('cz.adyLag');
+      document.getElementById('ferm-equiv-note').textContent = note;
+
+      // Update doughBase with actual grams of the selected yeast type so the
+      // proportions table reflects what the baker really uses
+      if (drojdieIdx !== -1 && yeastGConv < DOUGH_PER_COZONAC) {
+        const newRaw = yeastGConv * sumWithoutYst / (DOUGH_PER_COZONAC - yeastGConv);
+        doughBase[drojdieIdx].value = Math.max(0.01, newRaw);
+        buildBaseTable('base-dough-body', doughBase);
+        buildCalcSections();
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────
+    // HELPERS & UI
+    // ─────────────────────────────────────────────────────────────────
+    const fmt = v => {
+      const n = Math.round(v * 10) / 10;
+      return n % 1 === 0 ? n.toString() : n.toFixed(1);
+    };
+    const getPct = (v, total) => total > 0 ? ((v / total) * 100).toFixed(1) + '%' : '—';
+    const sumArr = arr => arr.reduce((s, i) => s + i.value, 0);
+
+    function countMac() { return Math.max(0, parseInt(document.getElementById('cnt-mac').value) || 0); }
+    function countNuca() { return Math.max(0, parseInt(document.getElementById('cnt-nuca').value) || 0); }
+    function countRahat() { return Math.max(0, parseInt(document.getElementById('cnt-rahat').value) || 0); }
+
+    function changeCount(type, delta) {
+      const el = document.getElementById('cnt-' + type);
+      el.value = Math.max(0, (parseInt(el.value) || 0) + delta);
+      onCountChange();
+    }
+
+    function toggleAcc(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function toggleSwitch() {
+      const cb = document.getElementById('cold-toggle');
+      cb.checked = !cb.checked;
+      onFermChange();
+    }
+
+    function onBaseTargetChange(type) {
+      if (type === 'dough') DOUGH_PER_COZONAC = Math.max(100, parseFloat(document.getElementById('base-dough-target').value) || 500);
+      if (type === 'mac') FILL_MAC_PER_COZONAC = Math.max(50, parseFloat(document.getElementById('base-mac-target').value) || 300);
+      if (type === 'nuca') FILL_NUCA_PER_COZONAC = Math.max(50, parseFloat(document.getElementById('base-nuca-target').value) || 300);
+      if (type === 'rahat') FILL_RAHAT_PER_COZONAC = Math.max(50, parseFloat(document.getElementById('base-rahat-target').value) || 300);
+      onFermChange();
+      buildCalcSections();
+    }
+
+    function onCountChange() { buildCalcSections(); onFermChange(); }
+
+    function buildBaseTable(tbodyId, data) {
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+      const total = sumArr(data);
+      data.forEach((ing, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+      <td>${ingLabel(ing)}</td>
+      <td>
+        <div class="field-wrap">
+          <input class="field-input" type="number" value="${fmt(ing.value)}" data-idx="${idx}" oninput="onBaseEdit(this, '${tbodyId}')" />
+          <span class="field-suffix">g</span>
+        </div>
+      </td>
+      <td>${getPct(ing.value, total)}</td>
+    `;
+        tbody.appendChild(tr);
+      });
+      const totalTr = document.createElement('tr');
+      totalTr.className = 'total-row';
+      totalTr.innerHTML = `<td>${i18n.t('ing.total')}</td><td>${fmt(total)} g</td><td>100%</td>`;
+      tbody.appendChild(totalTr);
+    }
+
+    function onBaseEdit(input, tbodyId) {
+      const idx = parseInt(input.dataset.idx);
+      const val = parseFloat(input.value) || 0;
+      let data = (tbodyId === 'base-dough-body') ? doughBase : (tbodyId === 'base-mac-body') ? macBase : (tbodyId === 'base-nuca-body') ? nucaBase : rahatBase;
+      data[idx].value = val;
+      buildBaseTable(tbodyId, data);
+      buildCalcSections();
+    }
+
+    // ─────────────────────────────────────────────────────────────────
+    // FINAL CALC
+    // ─────────────────────────────────────────────────────────────────
+    const calcState = { dough: [], mac: [], nuca: [], rahat: [] };
+
+    function buildCalcSections() {
+      const nMac = countMac(), nNuca = countNuca(), nRahat = countRahat(), nTotal = nMac + nNuca + nRahat;
+      document.getElementById('sum-total').textContent = nTotal;
+      document.getElementById('dough-mac-g').textContent = nMac > 0 ? fmt(DOUGH_PER_COZONAC * nMac) + ' g' : '—';
+      document.getElementById('dough-nuca-g').textContent = nNuca > 0 ? fmt(DOUGH_PER_COZONAC * nNuca) + ' g' : '—';
+      document.getElementById('dough-rahat-g').textContent = nRahat > 0 ? fmt(DOUGH_PER_COZONAC * nRahat) + ' g' : '—';
+      document.getElementById('sum-dough').textContent = nTotal > 0 ? fmt(DOUGH_PER_COZONAC * nTotal) + ' g' : '—';
+      document.getElementById('sum-mac-fill').textContent = nMac > 0 ? fmt(nMac * FILL_MAC_PER_COZONAC) + ' g' : '—';
+      document.getElementById('sum-nuca-fill').textContent = nNuca > 0 ? fmt(nNuca * FILL_NUCA_PER_COZONAC) + ' g' : '—';
+      document.getElementById('sum-rahat-fill').textContent = nRahat > 0 ? fmt(nRahat * FILL_RAHAT_PER_COZONAC) + ' g' : '—';
+
+      const doughRatio = (DOUGH_PER_COZONAC * nTotal) / sumArr(doughBase);
+      calcState.dough = doughBase.map(i => ({ ...i, total: i.value * doughRatio }));
+      renderCalcGroup('calc-dough', calcState.dough, 'dough', nTotal > 0);
+
+      const renderSection = (id, count, base, stateKey, target) => {
+        const sect = document.getElementById(id + '-section');
+        sect.style.display = count > 0 ? '' : 'none';
+        if (count > 0) {
+          const ratio = (target * count) / sumArr(base);
+          calcState[stateKey] = base.map(i => ({ ...i, total: i.value * ratio }));
+          renderCalcGroup(id, calcState[stateKey], stateKey, true);
+        }
+      };
+      renderSection('calc-mac', nMac, macBase, 'mac', FILL_MAC_PER_COZONAC);
+      renderSection('calc-nuca', nNuca, nucaBase, 'nuca', FILL_NUCA_PER_COZONAC);
+      renderSection('calc-rahat', nRahat, rahatBase, 'rahat', FILL_RAHAT_PER_COZONAC);
+    }
+
+    function renderCalcGroup(containerId, items, groupKey, active) {
+      const container = document.getElementById(containerId);
+      if (!active) { container.innerHTML = ''; return; }
+      container.innerHTML = items.map((item, idx) => `
+    <div class="total-field-wrap">
+      <span class="total-field-label">${ingLabel(item)}</span>
+      <div class="total-field-right">
+        <input class="total-field-input" type="number" value="${fmt(item.total)}" data-idx="${idx}" data-group="${groupKey}" oninput="onCalcEdit(this)" />
+        <span class="total-field-suffix">g</span>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    function onCalcEdit(input) {
+      const idx = parseInt(input.dataset.idx), group = input.dataset.group, items = calcState[group], newVal = parseFloat(input.value);
+      if (isNaN(newVal) || newVal < 0) return;
+      const ratio = newVal / items[idx].total;
+      items.forEach((item, i) => { item.total = (i === idx) ? newVal : item.total * ratio; });
+      const container = document.getElementById(group === 'dough' ? 'calc-dough' : group === 'mac' ? 'calc-mac' : group === 'nuca' ? 'calc-nuca' : 'calc-rahat');
+      container.querySelectorAll('.total-field-input').forEach((inp, i) => { if (i !== idx) inp.value = fmt(items[i].total); });
+    }
+
+    function printResults() { window.print(); }
+
+    function init() {
+      buildBaseTable('base-dough-body', doughBase);
+      buildBaseTable('base-mac-body', macBase);
+      buildBaseTable('base-nuca-body', nucaBase);
+      buildBaseTable('base-rahat-body', rahatBase);
+      onFermChange();
+    }
+
+    init();
+
+    // Re-localize JS-generated tables/labels when the language switches
+    if (window.i18n) i18n.onChange(function () { init(); buildCalcSections(); });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => { }); });
+    }
+  </script>
+</body>
+
+</html>

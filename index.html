@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabrica de Bun — Instrumente simple, rezultate extraordinare</title>
+  <meta name="description"
+    content="Instrumente simple și utile pentru viața de zi cu zi. Calculator cozonaci, rețete curate și multe altele." />
+  <meta name="theme-color" content="#FF6B6C" />
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Fabrica de Bun" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Fabrica de Bun" />
+  <meta property="og:description" content="Instrumente simple și utile pentru viața de zi cu zi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://fabricadebun.ro" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js"></script>
+  <style>
+    :root { --print-title: 'Fabrica de Bun'; }
+  </style>
+</head>
+
+<body data-i18n-title="idx.docTitle">
+
+  <!-- ── App Bar ───────────────────────────────────────────────── -->
+  <header class="app-bar" id="app-bar">
+    <a href="index.html" class="app-bar-logo">
+      <img src="icon.svg" alt="Fabrica de Bun logo" />
+      Fabrica de Bun
+    </a>
+    <nav class="app-bar-nav" aria-label="Navigare principală">
+      <a href="#aplicatii" class="nav-link" data-i18n="idx.nav.apps">Aplicații</a>
+      <a href="mailto:contact@fabricadebun.ro" class="nav-link" data-i18n="idx.nav.contact">Contact</a>
+    </nav>
+    <div class="app-bar-spacer"></div>
+    <button class="btn-install" id="btn-install-bar" aria-label="Instalează aplicația">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+      </svg>
+      <span data-i18n="idx.install">Instalează</span>
+    </button>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <h1 class="hero-title" id="hero-title">
+        Fabrica de<br><em>Bun</em>
+      </h1>
+    </div>
+  </section>
+
+  <!-- ── Main Content ──────────────────────────────────────────── -->
+  <main>
+
+    <!-- ── Apps ───────────────────────────────────────────────── -->
+    <section class="apps-section fade-up" id="aplicatii" aria-label="Fabrica de Bun">
+      <div class="apps-grid" id="apps-grid">
+
+        <!-- Card 1: Calculator Drojdie (LIVE) -->
+        <article class="app-card" data-category="bucatarie" aria-labelledby="app-drojdie-title">
+          <div class="app-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="28"
+              height="28">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+            </svg></div>
+          <div class="app-card-meta">
+            <span class="app-card-category" data-i18n="cat.kitchen">Bucătărie</span>
+            <span class="badge-new" data-i18n="badge.new">Nou</span>
+          </div>
+          <h3 class="app-card-title" id="app-drojdie-title" data-i18n="card.drojdie.title">Calculator Drojdie</h3>
+          <p class="app-card-desc" data-i18n="card.drojdie.desc">
+            Calculează timpul de dospire al aluatului pe baza temperaturii, tipului de drojdie și compoziției. Suportă
+            drojdie instant, uscată, proaspătă și maia naturală, cu calculator DDT și retardare la rece.
+          </p>
+          <div class="app-card-footer">
+            <a href="calculator-drojdie.html" class="btn-card-action" aria-label="Deschide Calculator Drojdie">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span data-i18n="common.open">Deschide</span>
+            </a>
+            <div class="app-card-tags">
+              <span class="tag" data-i18n="tag.yeast">Drojdie</span>
+              <span class="tag">PWA</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Cozonac Calculator (LIVE) -->
+        <article class="app-card" data-category="bucatarie" aria-labelledby="app-cozonac-title">
+          <div class="app-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="28"
+              height="28">
+              <path
+                d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />
+            </svg></div>
+          <div class="app-card-meta">
+            <span class="app-card-category" data-i18n="cat.kitchen">Bucătărie</span>
+            <span class="badge-new" data-i18n="badge.new">Nou</span>
+          </div>
+          <h3 class="app-card-title" id="app-cozonac-title" data-i18n="card.cozonac.title">Calculator Cozonaci</h3>
+          <p class="app-card-desc" data-i18n="card.cozonac.desc">
+            Calculează exact câtă făină, lapte, ouă și umplutură ai nevoie pentru oricâți cozonaci vrei să faci — cu
+            Mac, Nucă sau Rahat. Include calculator de drojdie bazat pe temperatura și durata fermentării.
+          </p>
+          <div class="app-card-footer">
+            <a href="cozonac-calculator.html" class="btn-card-action" aria-label="Deschide Calculator Cozonaci">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span data-i18n="common.open">Deschide</span>
+            </a>
+            <div class="app-card-tags">
+              <span class="tag" data-i18n="tag.recipes">Rețete</span>
+              <span class="tag">PWA</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">
+            <img src="icon.svg" alt="" aria-hidden="true" />
+            Fabrica de Bun
+          </div>
+          <p class="footer-tagline" data-i18n="idx.footer.tagline">Instrumente simple, rezultate extraordinare.</p>
+        </div>
+        <nav class="footer-links" aria-label="Link-uri footer">
+          <div class="footer-link-group">
+            <p class="footer-link-heading" data-i18n="idx.footer.apps">Aplicații</p>
+            <div class="footer-link-list">
+              <a href="calculator-drojdie.html" data-i18n="card.drojdie.title">Calculator Drojdie</a>
+              <a href="cozonac-calculator.html" data-i18n="card.cozonac.title">Calculator Cozonaci</a>
+              <a href="#aplicatii" data-i18n="idx.footer.allApps">Toate aplicațiile</a>
+            </div>
+          </div>
+          <div class="footer-link-group">
+            <p class="footer-link-heading" data-i18n="idx.footer.info">Informații</p>
+            <div class="footer-link-list">
+              <a href="mailto:contact@fabricadebun.ro">Contact</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Fabrica de Bun · fabricadebun.ro</span>
+        <span data-i18n="idx.footer.made">Creat cu drag în România</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PWA Install Banner (moved before script) -->
+  <div class="install-banner" id="install-banner" aria-hidden="true">
+    <span class="install-banner-icon">📱</span>
+    <div class="install-banner-text">
+      <strong data-i18n="idx.banner.title">Instalează Fabrica de Bun</strong>
+      <span data-i18n="idx.banner.sub">Acces rapid și offline</span>
+    </div>
+    <div class="install-btn-group">
+      <button class="btn-banner-install" id="btn-banner-install" onclick="installApp()" data-i18n="idx.install">Instalează</button>
+      <button class="btn-banner-dismiss" id="btn-banner-dismiss" onclick="dismissInstall()"
+        aria-label="Respinge instalare">✕</button>
+    </div>
+  </div>
+
+  <script>
+    // ── Service Worker Registration ───────────────────────────────
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('[SW] Registered:', reg.scope))
+          .catch(err => console.warn('[SW] Registration failed:', err));
+      });
+    }
+
+    // ── PWA Install Prompt ────────────────────────────────────────
+    let deferredPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPrompt = e;
+
+      // Show install button in app bar
+      const barBtn = document.getElementById('btn-install-bar');
+      barBtn.style.display = 'inline-flex';
+
+      // Show bottom banner (after a short delay for UX)
+      if (!sessionStorage.getItem('install-dismissed')) {
+        setTimeout(() => {
+          const banner = document.getElementById('install-banner');
+          banner.classList.add('visible');
+          banner.removeAttribute('aria-hidden');
+        }, 2500);
+      }
+    });
+
+    function installApp() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(choice => {
+        deferredPrompt = null;
+        dismissInstall();
+        const barBtn = document.getElementById('btn-install-bar');
+        barBtn.style.display = 'none';
+      });
+    }
+
+    document.getElementById('btn-install-bar').addEventListener('click', installApp);
+
+    function dismissInstall() {
+      const banner = document.getElementById('install-banner');
+      banner.classList.remove('visible');
+      banner.setAttribute('aria-hidden', 'true');
+      sessionStorage.setItem('install-dismissed', '1');
+    }
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      dismissInstall();
+      document.getElementById('btn-install-bar').style.display = 'none';
+    });
+
+    // ── Scroll-in fade animations ─────────────────────────────────
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── App card filter chips ──────────────────────────────────────
+    function filterCards(category, chipEl) {
+      // Update active chip
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chipEl.classList.add('active');
+
+      // Show/hide cards
+      document.querySelectorAll('.app-card').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+  </script>
+
+</body>
+
+</html>

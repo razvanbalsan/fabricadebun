@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Flat offset shadow (neo-brutalist) -->
+  <rect x="20" y="20" width="480" height="480" rx="112" fill="#CF003B"/>
+
+  <!-- Main green card -->
+  <rect x="0" y="0" width="480" height="480" rx="112" fill="#FFE5EC"/>
+  <rect x="0" y="0" width="480" height="480" rx="112" fill="none" stroke="#CF003B" stroke-width="18"/>
+
+  <!-- ── Wheat stalk LEFT ── -->
+  <line x1="134" y1="278" x2="134" y2="128" stroke="#FFFCFC" stroke-width="18" stroke-linecap="round"/>
+  <!-- tip grain -->
+  <ellipse cx="134" cy="106" rx="16" ry="34" fill="#FFFCFC" stroke="#CF003B" stroke-width="12" transform="rotate(-10 134 106)"/>
+  <!-- side grains upper -->
+  <ellipse cx="106" cy="160" rx="14" ry="28" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(-36 106 160)"/>
+  <ellipse cx="162" cy="160" rx="14" ry="28" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(36 162 160)"/>
+  <!-- side grains lower -->
+  <ellipse cx="100" cy="208" rx="13" ry="26" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(-32 100 208)"/>
+  <ellipse cx="168" cy="208" rx="13" ry="26" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(32 168 208)"/>
+
+  <!-- ── Wheat stalk RIGHT ── -->
+  <line x1="346" y1="278" x2="346" y2="128" stroke="#FFFCFC" stroke-width="18" stroke-linecap="round"/>
+  <!-- tip grain -->
+  <ellipse cx="346" cy="106" rx="16" ry="34" fill="#FFFCFC" stroke="#CF003B" stroke-width="12" transform="rotate(10 346 106)"/>
+  <!-- side grains upper -->
+  <ellipse cx="318" cy="160" rx="14" ry="28" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(-36 318 160)"/>
+  <ellipse cx="374" cy="160" rx="14" ry="28" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(36 374 160)"/>
+  <!-- side grains lower -->
+  <ellipse cx="312" cy="208" rx="13" ry="26" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(-32 312 208)"/>
+  <ellipse cx="380" cy="208" rx="13" ry="26" fill="#FFFCFC" stroke="#CF003B" stroke-width="10" transform="rotate(32 380 208)"/>
+
+  <!-- ── Bread loaf ── -->
+  <!-- Full loaf shape: dome + body as one path -->
+  <path d="M 104,298 A 136,64 0 0 1 376,298 L 376,408 Q 376,424 360,424 L 120,424 Q 104,424 104,408 Z"
+        fill="#FFFCFC" stroke="#CF003B" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Scoring slashes on the dome -->
+  <line x1="196" y1="272" x2="210" y2="316" stroke="#CF003B" stroke-width="15" stroke-linecap="round"/>
+  <line x1="240" y1="264" x2="240" y2="310" stroke="#CF003B" stroke-width="15" stroke-linecap="round"/>
+  <line x1="284" y1="272" x2="270" y2="316" stroke="#CF003B" stroke-width="15" stroke-linecap="round"/>
+</svg>
