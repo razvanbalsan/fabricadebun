@@ -12,7 +12,7 @@ There is no build step, package manager or linter. Open `index.html` directly, o
 
 Pushing to `main` deploys to https://fabricadebun.ro through Cloudflare Workers Builds (Worker `fabricadebun`, configured in `wrangler.jsonc`). Every file in the repo is published unless `.assetsignore` excludes it. `html_handling` is `none` because the service worker precaches `.html` URLs and cannot serve redirected responses to navigations; `_redirects` therefore maps `/` to `index.html`.
 
-`node check-fermentation.mjs` checks the two-stage proofing maths of the yeast calculator. Validate everything else manually: edge-case inputs, both languages, print preview (Cmd+P), and offline mode in DevTools. The cozonac calculator can be compared with its prototype, `calcul cozonaci.xlsx`.
+`node check-fermentation.mjs` checks the two-stage proofing maths of the yeast calculator and the pizza model against readings from the Ooni app. Validate everything else manually: edge-case inputs, both languages, print preview (Cmd+P), and offline mode in DevTools. The cozonac calculator can be compared with its prototype, `calcul cozonaci.xlsx`.
 
 ## Architecture
 
@@ -37,9 +37,10 @@ Romanian is the primary language and the fallback; preserve diacritics (`ă â �
 
 ### Fermentation models
 
-The two calculators use separate models. Changing constants in one does not affect the other.
+The two calculators use separate models. Changing constants in one does not affect the other. The yeast calculator holds two models in `DOUGH_MODELS`, picked by the dough type field.
 
-- `calculator-drojdie.html`: a cardinal-temperature gassing curve relative to 25°C, a power law in time, a separately calibrated fridge rate, and an enrichment multiplier for salt, sugar and fat. The constants are fitted to the anchor tables in `Calculating Dough Proofing Times.md`; the comment block at the top of the script explains the calibration.
+- `calculator-drojdie.html`, `bread`: a cardinal-temperature gassing curve relative to 25°C, a power law in time, a separately calibrated fridge rate, and an enrichment multiplier for salt, sugar and fat. The constants are fitted to the anchor tables in `Calculating Dough Proofing Times.md`; the comment block at the top of the script explains the calibration.
+- `calculator-drojdie.html`, `pizza`: the rate grows exponentially with temperature (`exp(0.1525 × (T − 25))`), fridge hours count at 0.66 of that rate, and yeast follows its own power law in time. The constants are fitted to 18 readings from the Ooni app (active dry yeast, 4–10°C fridge, 15–28°C room, 2% salt, 0% and 1.5% oil), which `check-fermentation.mjs` reproduces to 0.1 g. Ooni does not publish its formula, so do not present this as official. Salt, sugar and fat do not change it; the effect of salt and sugar, and the instant and fresh yeast conversions, are untested against the Ooni app. Sourdough always uses `bread`.
 - `cozonac-calculator.html`: a simpler model for enriched dough, where the rate doubles every 8°C relative to 21°C and yeast % is `K_ENRICHED / equivalent hours`.
 
 Check the research document before changing any constant.

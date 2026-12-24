@@ -214,7 +214,7 @@ Flour white and rye ink, with one marker yellow and one functional blue. The CSS
 
 ## Layout
 
-Calculators are one column up to 560px wide. From 960px they become two equal columns with a 48px gap, up to 1120px, and the gutter grows from 18px to 24px. The home page and footer also stop at 1120px.
+Calculators are one column up to 560px wide. From 960px the inputs sit in two equal columns with a 48px gap, up to 1120px, and the gutter grows from 18px to 24px. Results (`.col-results`) span the full width below them, with their groups side by side. From 1400px the yeast calculator uses three columns, up to 1400px: formula, fermentation, results. The home page and footer also stop at 1120px.
 
 Rows run the full width of their column with the gutter inside, so rules and the yellow highlight reach the edges. Rows are at least 66px high, or 88px with a counter. Percent and grams keep fixed columns (72px and 116px). Sections are 32px apart.
 

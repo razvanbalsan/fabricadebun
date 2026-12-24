@@ -215,12 +215,17 @@
           </div>
           <p class="note" id="ferm-equiv-note"></p>
       </section>
+    </div>
 
+    <div class="col col-results">
       <section class="card" id="final-results-card">
         <h2 data-i18n="cz.final.title">Calcul final</h2>
         <button type="button" class="btn-print" onclick="printRecipe()"><span data-i18n="common.printRecipe">Printează rețeta</span></button>
-          <h3 data-i18n="cz.section.dough">Aluat total</h3>
-          <div id="calc-dough"></div>
+          <div class="final-groups">
+          <div class="final-dough">
+            <h3 data-i18n="cz.section.dough">Aluat total</h3>
+            <div id="calc-dough"></div>
+          </div>
           <div id="calc-mac-section">
             <h3 data-i18n="cz.section.poppy">Umplutură Mac</h3>
             <div id="calc-mac"></div>
@@ -232,6 +237,7 @@
           <div id="calc-rahat-section">
             <h3 data-i18n="cz.section.delight">Umplutură Rahat</h3>
             <div id="calc-rahat"></div>
+          </div>
           </div>
       </section>
 

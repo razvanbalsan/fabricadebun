@@ -59,6 +59,7 @@
   --answer-h: 108px;
   --gutter: 18px;
   --tap: 48px;
+  --page-w: 1120px;
   --percent-col: 72px;
   --grams-col: 116px;
   --ease: cubic-bezier(.16, 1, .3, 1);
@@ -719,13 +720,17 @@ select {
   color: var(--ink-2);
 }
 
+#pizza-note {
+  padding: 0 var(--gutter) 12px;
+}
+
 .note:empty {
   display: none;
 }
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px 12px;
   padding: 14px var(--gutter) 4px;
   border-top: 2px solid var(--ink);
@@ -834,7 +839,7 @@ select {
 }
 
 .home {
-  max-width: 1120px;
+  max-width: var(--page-w);
   margin: 0 auto;
   padding: 40px 0 72px;
 }
@@ -894,7 +899,7 @@ body > footer {
 }
 
 .footer-inner {
-  max-width: 1120px;
+  max-width: var(--page-w);
   margin: 0 auto;
   padding: 40px var(--gutter) 28px;
 }
@@ -1013,21 +1018,51 @@ body:has(.install-banner.visible) > footer {
     grid-template-columns: 1fr 1fr;
     gap: 0 48px;
     align-items: start;
-    max-width: 1120px;
+    max-width: var(--page-w);
   }
 
-  .tabs:first-child {
+  .tabs:first-child,
+  .col-results {
     grid-column: 1 / -1;
   }
 
-  .col > .card:first-child,
+  .col-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 0 48px;
+  }
+
+  #final-results-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  #final-results-card .btn-print {
+    width: 320px;
+    margin-bottom: 0;
+  }
+
+  .final-groups {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 0 48px;
+    align-items: start;
+  }
+
+  .final-dough {
+    grid-row: span 3;
+  }
+
+  .col:not(.col-results) > .card:first-child,
   .col > .card[style*="none"]:first-child + .card {
     margin-top: 0;
     border-top: 0;
   }
 
   .answer-inner {
-    max-width: 1120px;
+    max-width: var(--page-w);
   }
 
   .entry {
@@ -1043,7 +1078,33 @@ body:has(.install-banner.visible) > footer {
   }
 
   .app-bar {
-    padding-inline: max(var(--gutter), calc((100vw - 1120px) / 2 + var(--gutter)));
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-w)) / 2 + var(--gutter)));
+  }
+}
+
+@media (min-width: 1180px) {
+  .summary {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (min-width: 1400px) {
+  :root:has(#card-bp) {
+    --page-w: 1400px;
+  }
+
+  .page:has(#card-bp) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .page:has(#card-bp) .col-results {
+    grid-column: auto;
+    display: block;
+  }
+
+  #card-results {
+    margin-top: 0;
+    border-top: 0;
   }
 }
 

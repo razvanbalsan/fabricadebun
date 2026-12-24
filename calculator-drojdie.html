@@ -83,6 +83,14 @@
               <span class="form-unit" id="unit-salt-g">g</span>
             </div>
           </div>
+          <div class="form-row" id="row-dough-style">
+            <label class="form-label" for="dough-style" data-i18n="dj.lbl.doughStyle">Tip aluat</label>
+            <select id="dough-style" aria-describedby="pizza-note" onchange="calculate()">
+                <option value="bread" selected data-i18n="dj.opt.bread">Pâine</option>
+                <option value="pizza" data-i18n="dj.opt.pizza">Pizza</option>
+            </select>
+          </div>
+          <p class="note" id="pizza-note" role="status" hidden></p>
           <div class="form-row">
             <label class="form-label" for="yeast-type" id="lbl-yeast-type" data-i18n="dj.lbl.yeastType">Tip drojdie</label>
             <select id="yeast-type" onchange="onYeastTypeChange()">
@@ -292,6 +300,9 @@
           </div>
       </section>
 
+    </div>
+
+    <div class="col col-results">
       <section class="card" id="card-results">
         <h2 data-i18n="dj.res.title">Rezultate</h2>
           <div class="figures">
@@ -385,12 +396,23 @@
       return Math.max(0.5, Math.min(4, saltF * sugarF * fatF));
     }
 
+    const ADY_LAG_H = 0.25;
+
+    const PIZZA_TEMP_RANGE_C = { min: 1, max: 35 };
+    const PIZZA_FRIDGE_WEIGHT = 0.66;
+    const pizzaRateRel = tempC => Math.exp(0.1525 * (tempC - REF_TEMP_C));
+    const pizzaFridgeRateRel = tempC => PIZZA_FRIDGE_WEIGHT * pizzaRateRel(tempC);
+
+    const DOUGH_MODELS = {
+      bread: { doseConstant: K_IDY, timeExponent: N_TIME, roomRate: rateRel, fridgeRate: fridgeRateRel, enrichment: enrichmentFactor, adyLagHours: ADY_LAG_H },
+      pizza: { doseConstant: 0.8877, timeExponent: 1.442, roomRate: pizzaRateRel, fridgeRate: pizzaFridgeRateRel, enrichment: () => 1, adyLagHours: 0 }
+    };
+
     let complexity = 'simple', currentMode = 'yeast', coldOn = false;
     let simpleColdOn = false;
     let recipeRows = [], proofingPlan = null;
     let _sfLock = false; // guard against recursive calculateSimpleYeast ↔ calculate calls
 
-    const ADY_LAG_H = 0.25; // 15-min activation lag for active dry yeast
     const YEAST_SHORT_LABELS = { idy: 'IDY', ady: 'ADY', cy: 'CY' };
 
     const STARTING_YEAST_PCT = { sourdough: 30, cy: 3, ady: 1.4, idy: 1 };
@@ -406,6 +428,23 @@
       const el = document.getElementById(id);
       const shown = i18n.decimal(text);
       if (el.textContent !== shown) el.textContent = shown;
+    }
+
+    const formatYeastPct = pct => pct.toFixed(pct > 0 && pct < 0.1 ? 3 : 2);
+    const storedYeastPct = pct => +pct.toFixed(3);
+    const formatYeastGrams = grams => grams.toFixed(grams > 0 && grams < 1 ? 2 : 1);
+
+    function selectedDoughStyle() {
+      const isStarter = document.getElementById('yeast-type').value === 'sourdough';
+      return isStarter ? 'bread' : document.getElementById('dough-style').value;
+    }
+
+    function showPizzaNote(tempsC) {
+      const note = document.getElementById('pizza-note');
+      note.hidden = selectedDoughStyle() !== 'pizza';
+      if (note.hidden) return;
+      const isOutsideRange = tempsC.some(tempC => tempC < PIZZA_TEMP_RANGE_C.min || tempC > PIZZA_TEMP_RANGE_C.max);
+      setText('pizza-note', i18n.t(isOutsideRange ? 'dj.pizza.outside' : 'dj.pizza.note'));
     }
 
     function setComplexity(lvl) {
@@ -466,6 +505,7 @@
       if (type === 'sourdough') {
         setText('sf-yeast-pct', '—'); setText('sf-yeast-g', '—'); setText('sf-yeast-total', '—');
         setText('sf-ferm-note', i18n.t('dj.sdNote'));
+        showPizzaNote([]);
         // Still refresh results/table with the user-entered maia % (guarded against recursion)
         _sfLock = true; calculate(); _sfLock = false;
         return;
@@ -482,38 +522,41 @@
       const coldHours = readNumber('sf-cold-hours');
 
       // ADY loses ~15 min of effective room time during activation/rehydration
-      const effectiveRoom = (type === 'ady') ? Math.max(0, roomHours - ADY_LAG_H) : roomHours;
+      const model = DOUGH_MODELS[selectedDoughStyle()];
+      const adyLagHours = type === 'ady' ? model.adyLagHours : 0;
+      const effectiveRoom = Math.max(0, roomHours - adyLagHours);
 
       // Equivalent hours at 25°C: room stage uses the cardinal rate, the cold
       // stage the calibrated fridge rate (see model header).
-      let equivHours = effectiveRoom * rateRel(roomTemp);
-      if (simpleColdOn) equivHours += coldHours * fridgeRateRel(coldTemp);
+      let equivHours = effectiveRoom * model.roomRate(roomTemp);
+      if (simpleColdOn) equivHours += coldHours * model.fridgeRate(coldTemp);
       const hasProofingTime = equivHours > 0;
       if (hasProofingTime) equivHours = Math.max(0.3, equivHours);
 
       // Ingredient enrichment (salt/sugar/fat), inputs already % of flour
-      const enrich = enrichmentFactor(saltPct, sugarPct, fatPct);
+      const enrich = model.enrichment(saltPct, sugarPct, fatPct);
 
-      const idyPct     = idyFromEquivHours(equivHours, enrich);
+      const idyPct     = idyFromEquivHours(equivHours, enrich, model);
+      showPizzaNote(simpleColdOn ? [roomTemp, coldTemp] : [roomTemp]);
       const pctConv    = idyPct / YEAST_TO_IDY[type];   // % of flour, in selected yeast type
-      const yeastGConv = pctConv / 100 * flourB;
+      const yeastGConv = pctToG(storedYeastPct(pctConv), flourB);
       const short      = YEAST_SHORT_LABELS[type];
 
-      setText('sf-yeast-pct', pctConv.toFixed(2) + '%');
+      setText('sf-yeast-pct', formatYeastPct(pctConv) + '%');
       setText('sf-yeast-pct-lbl', i18n.f('dj.pctFlour', { s: short }));
-      setText('sf-yeast-g', yeastGConv.toFixed(1) + ' g');
-      setText('sf-yeast-total', (yeastGConv * count).toFixed(1) + ' g');
+      setText('sf-yeast-g', formatYeastGrams(yeastGConv) + ' g');
+      setText('sf-yeast-total', formatYeastGrams(yeastGConv * count) + ' g');
       setText('sf-yeast-g-lbl', i18n.f('dj.gPerLoaf', { s: short }));
       setText('sf-yeast-total-lbl', i18n.f('dj.gTotal', { s: short }));
 
       let note = i18n.f('dj.equivNote', { t: REF_TEMP_C, h: equivHours.toFixed(1) });
-      if (type === 'ady') note += '  ·  ' + i18n.t('dj.adyLag');
+      if (adyLagHours > 0) note += '  ·  ' + i18n.t('dj.adyLag');
       if (Math.abs(enrich - 1) > 0.02) note += '  ·  ' + i18n.f('dj.ingFactor', { f: enrich.toFixed(2) });
       setText('sf-ferm-note', hasProofingTime ? note : i18n.t('common.needTime'));
 
       // Auto-fill the yeast input (as % of flour) and run full calculate()
       _sfLock = true;
-      document.getElementById('yeast').value = pctConv.toFixed(2);
+      document.getElementById('yeast').value = storedYeastPct(pctConv);
       calculate();
       _sfLock = false;
     }
@@ -526,6 +569,7 @@
     function onYeastTypeChange() {
       const type = document.getElementById('yeast-type').value;
       document.getElementById('yeast-label-text').textContent = i18n.t(type === 'sourdough' ? 'ing.starter' : 'dj.lbl.yeast');
+      document.getElementById('row-dough-style').style.display = type === 'sourdough' ? 'none' : 'flex';
       document.getElementById('sourdough-extra').style.display = type === 'sourdough' ? 'block' : 'none';
       document.getElementById('ddt-row-starter').style.display = type === 'sourdough' ? 'flex' : 'none';
       const isYeastTyped = complexity === 'simple' ? type === 'sourdough' : currentMode === 'time';
@@ -535,19 +579,19 @@
       else calculate();
     }
 
-    function equivHoursAt25(totalHours, doughTemp, cold) {
-      if (!cold) return totalHours * rateRel(doughTemp);
+    function equivHoursAt25(totalHours, doughTemp, cold, model) {
+      if (!cold) return totalHours * model.roomRate(doughTemp);
       const ambientHours = Math.min(totalHours, cold.ambientHours);
-      return ambientHours * rateRel(doughTemp) + (totalHours - ambientHours) * fridgeRateRel(cold.fridgeTemp);
+      return ambientHours * model.roomRate(doughTemp) + (totalHours - ambientHours) * model.fridgeRate(cold.fridgeTemp);
     }
 
-    function hoursToReach(equivHours, doughTemp, cold) {
-      const doughRate = rateRel(doughTemp);
+    function hoursToReach(equivHours, doughTemp, cold, model) {
+      const doughRate = model.roomRate(doughTemp);
       if (!cold || equivHours <= cold.ambientHours * doughRate) return equivHours / doughRate;
-      return cold.ambientHours + (equivHours - cold.ambientHours * doughRate) / fridgeRateRel(cold.fridgeTemp);
+      return cold.ambientHours + (equivHours - cold.ambientHours * doughRate) / model.fridgeRate(cold.fridgeTemp);
     }
 
-    const equivHoursForIdy = (idyPct, e) => idyPct <= 0 ? Infinity : Math.pow(K_IDY * (e || 1) / idyPct, 1 / N_TIME);
+    const equivHoursForIdy = (idyPct, e, model) => idyPct <= 0 ? Infinity : Math.pow(model.doseConstant * (e || 1) / idyPct, 1 / model.timeExponent);
 
     function splitProofing(totalHours, cold) {
       const ambientHours = cold ? Math.min(totalHours, cold.ambientHours) : totalHours;
@@ -563,7 +607,7 @@
     }
 
     // IDY% for a given number of "equivalent hours at 25°C" (two-stage ferments).
-    const idyFromEquivHours = (heq, e) => heq <= 0 ? 0 : K_IDY * (e || 1) * Math.pow(heq, -N_TIME);
+    const idyFromEquivHours = (heq, e, model) => heq <= 0 ? 0 : model.doseConstant * (e || 1) * Math.pow(heq, -model.timeExponent);
 
     // All non-flour ingredients are entered as baker's percentages (% of flour).
     const pctToG = (pct, flour) => pct / 100 * flour;
@@ -619,14 +663,17 @@
       } else { idyEq = yeastB * YEAST_TO_IDY[type]; }
 
       // Ingredient enrichment (salt/sugar/fat) — applied in scientific mode
-      const enrich = complexity === 'advanced' ? enrichmentFactor(saltPct, sugarPct, fatPct) : 1;
+      const model = DOUGH_MODELS[selectedDoughStyle()];
+      const proofTemps = cold ? [tc, cold.fridgeTemp] : [tc];
+      const enrich = complexity === 'advanced' ? model.enrichment(saltPct, sugarPct, fatPct) : 1;
 
       const idyPct = effF > 0 ? idyEq / effF * 100 : 0;
       const hydPct = effF > 0 ? (effW + milkB * 0.87 + eggsB * 0.73) / effF * 100 : 0;
 
       if (complexity === 'advanced') {
         if (currentMode === 'time') {
-          const time = hoursToReach(equivHoursForIdy(idyPct, enrich), tc, cold);
+          const time = hoursToReach(equivHoursForIdy(idyPct, enrich, model), tc, cold, model);
+          showPizzaNote(proofTemps);
           if (!isFinite(time)) {
             setText('res-main', '—');
           } else {
@@ -640,11 +687,12 @@
         } else {
           const h = readNumber('desired-time');
           proofingPlan = { totalHours: h, doughTemp: tc, cold };
-          const p = idyFromEquivHours(equivHoursAt25(h, tc, cold), enrich);
+          const p = idyFromEquivHours(equivHoursAt25(h, tc, cold, model), enrich, model);
+          showPizzaNote(proofTemps);
           const g = type === 'sourdough' ? (p / 100 * effF) / 0.06 : (p / 100 * effF) / YEAST_TO_IDY[type];
           const gPct = flourB > 0 ? g / flourB * 100 : 0;
-          document.getElementById('yeast').value = gPct.toFixed(2);
-          setText('res-main', pctToG(readNumber('yeast', 0), flourB).toFixed(1) + ' g');
+          document.getElementById('yeast').value = storedYeastPct(gPct);
+          setText('res-main', formatYeastGrams(pctToG(readNumber('yeast', 0), flourB)) + ' g');
           setText('res-main-label', i18n.t('dj.res.yeastAmt'));
           setText('cold-info-box', h > 0 ? describeColdStages(h, tc, cold) : i18n.t('common.needTime'));
         }
@@ -657,14 +705,14 @@
 
       const finalYeastPct = readNumber('yeast', 0);
       const finalYeastG = pctToG(finalYeastPct, flourB);
-      setText('res-yeast-pct', finalYeastPct.toFixed(2) + '%');
+      setText('res-yeast-pct', formatYeastPct(finalYeastPct) + '%');
       setText('res-yeast-lbl', i18n.t(type === 'sourdough' ? 'ing.starter' : 'ing.yeast') + ' %');
       setText('res-hydration', hydPct.toFixed(1) + '%');
 
       // Sync the grams field of each ingredient (per loaf), leaving whichever
       // field the user is actively editing untouched.
       setFieldUnfocused('water-g', fmtG(waterB)); setFieldUnfocused('salt-g', fmtG(saltB));
-      setFieldUnfocused('yeast-g', fmtG(finalYeastG)); setFieldUnfocused('sugar-g', fmtG(sugarB));
+      setFieldUnfocused('yeast-g', +formatYeastGrams(finalYeastG)); setFieldUnfocused('sugar-g', fmtG(sugarB));
       setFieldUnfocused('milk-g', fmtG(milkB)); setFieldUnfocused('eggs-g', fmtG(eggsB));
       setFieldUnfocused('fat-g', fmtG(fatB));
 
@@ -679,7 +727,7 @@
       if (eggsPct > 0) recipeRows.push({ key: 'eggs', name: i18n.t('ing.eggs'), grams: eggsB * count, pct: eggsPct });
       if (fatPct > 0) recipeRows.push({ key: 'fat', name: i18n.t('ing.fat'), grams: fatB * count, pct: fatPct });
 
-      document.getElementById('bp-body').innerHTML = recipeRows.map(r => `<tr><th scope="row">${r.name}</th><td>${i18n.decimal(r.pct.toFixed(1))}</td><td>${i18n.decimal(r.grams.toFixed(1))} g</td></tr>`).join('');
+      document.getElementById('bp-body').innerHTML = recipeRows.map(r => `<tr><th scope="row">${r.name}</th><td>${i18n.decimal(r.key === 'yeast' ? formatYeastPct(r.pct) : r.pct.toFixed(1))}</td><td>${i18n.decimal(r.key === 'yeast' ? formatYeastGrams(r.grams) : r.grams.toFixed(1))} g</td></tr>`).join('');
       calcDDT();
       showAnswer(count, finalYeastG, finalYeastPct);
 
@@ -718,7 +766,7 @@
       const rows = recipeRows.map(row => ({
         ...row,
         name: row.key === 'yeast' && type !== 'sourdough' ? `${row.name} (${YEAST_SHORT_LABELS[type]})` : row.name,
-        share: `${+row.pct.toFixed(2)}%`
+        share: `${+formatYeastPct(row.pct)}%`
       }));
       return {
         title: i18n.t('dj.sheet.title'),
@@ -747,8 +795,8 @@
       }
       const perLoaf = count > 1 ? `, ${count} × ${formatGrams(yeastGrams)}` : '';
       setText('answer-label', yeastName);
-      setText('answer-detail', `${+yeastPct.toFixed(2)}%${perLoaf}`);
-      setText('answer-value', `${(yeastGrams * count).toFixed(1)} g`);
+      setText('answer-detail', `${+formatYeastPct(yeastPct)}%${perLoaf}`);
+      setText('answer-value', `${formatYeastGrams(yeastGrams * count)} g`);
     }
 
     function calcDDT() {

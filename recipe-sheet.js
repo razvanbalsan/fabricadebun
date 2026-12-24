@@ -11,7 +11,7 @@ const INGREDIENT_COLORS = {
   poppy: '#4B4E8C', walnut: '#9A6A3F', cocoa: '#5A3423', delight: '#D94F8A'
 };
 
-const formatGrams = grams => i18n.decimal(`${+grams.toFixed(1)} g`);
+const formatGrams = grams => i18n.decimal(`${+grams.toFixed(grams < 1 ? 2 : 1)} g`);
 
 function formatDuration(hours) {
   const totalMinutes = Math.round(hours * 60);
