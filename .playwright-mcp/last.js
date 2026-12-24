@@ -1,0 +1,1 @@
+async (outer) => { const ctx=await outer.context().browser().newContext({serviceWorkers:'block',viewport:{width:390,height:900}}); const p=await ctx.newPage(); await p.goto('http://localhost:8123/calculator-drojdie.html'); await p.selectOption('#dough-style','pizza'); await p.locator('#card-ingredients').screenshot({path:'.playwright-mcp/last.png'}); await ctx.close(); }

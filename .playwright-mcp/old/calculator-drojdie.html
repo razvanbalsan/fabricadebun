@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator Drojdie — Fabrica de Bun</title>
+  <meta name="description"
+    content="Calculează timpul de dospire sau cantitatea de drojdie pe baza temperaturii și ingredientelor." />
+  <meta name="theme-color" content="#FBFBF8" />
+  <link rel="preload" href="fonts/barlow-semi-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/barlow-semi-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Drojdie" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="i18n.js"></script>
+  <script src="recipe-sheet.js"></script>
+  <script src="row-stepper.js"></script>
+</head>
+
+<body data-i18n-title="dj.docTitle">
+
+  <header class="app-bar">
+    <a href="index.html" class="back-btn" aria-label="Înapoi" data-i18n-aria="common.back">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+      </svg>
+    </a>
+    <h1 class="app-bar-title" data-i18n="dj.appTitle">Calculator Drojdie</h1>
+  </header>
+
+  <main class="page">
+
+    <div class="tabs" role="group" aria-label="Nivel de complexitate" data-i18n-aria="dj.mode.group">
+      <button type="button" class="seg-btn" id="lvl-simple" aria-pressed="true" onclick="setComplexity('simple')" data-i18n="dj.mode.simple">Simplu</button>
+      <button type="button" class="seg-btn" id="lvl-advanced" aria-pressed="false" onclick="setComplexity('advanced')" data-i18n="dj.mode.sci">Științific</button>
+    </div>
+
+    <div class="col">
+      <div class="form-row" id="card-loaf-counter">
+        <div class="form-label">
+          <label class="form-label-text" for="loaf-count" data-i18n="dj.loaf.title">Număr de pâini / aluaturi</label>
+          <div class="form-label-hint" data-i18n="dj.loaf.hint">Multiplică toate cantitățile la final</div>
+        </div>
+        <div class="counter">
+          <button type="button" onclick="changeLoafCount(-1)" aria-label="Scade numărul de pâini" data-i18n-aria="dj.loaf.dec">−</button>
+          <input type="number" id="loaf-count" value="1" min="1" max="50" oninput="calculate()">
+          <button type="button" onclick="changeLoafCount(1)" aria-label="Crește numărul de pâini" data-i18n-aria="dj.loaf.inc">+</button>
+        </div>
+      </div>
+
+      <section class="card" id="card-ingredients">
+        <h2 data-i18n="dj.ing.title">Ingrediente</h2>
+          <div class="formula-head">
+            <span data-i18n="dj.perLoaf">Pentru o pâine</span>
+            <div class="formula-cols"><span>%</span><span data-i18n="common.grams">grame</span></div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="flour" id="lbl-flour" data-i18n="dj.lbl.flour">Făină (bază)</label>
+            <div class="form-ctrl formula-cols">
+              <span class="num-fixed">100</span>
+              <input type="number" class="num num-grams" id="flour" value="500" min="0" step="10" oninput="calculate()">
+              <span class="form-unit">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="water" id="lbl-water" data-i18n="dj.lbl.water">Apă (hidratare)</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="water" aria-labelledby="lbl-water unit-water" value="65" min="0" step="1" oninput="onPctInput('water')">
+              <span class="form-unit" id="unit-water">%</span>
+              <input type="number" class="num num-grams" id="water-g" aria-labelledby="lbl-water unit-water-g" min="0" step="1" oninput="onGramInput('water')">
+              <span class="form-unit" id="unit-water-g">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="salt" id="lbl-salt" data-i18n="dj.lbl.salt">Sare</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="salt" aria-labelledby="lbl-salt unit-salt" value="2" min="0" step="0.1" oninput="onPctInput('salt')">
+              <span class="form-unit" id="unit-salt">%</span>
+              <input type="number" class="num num-grams" id="salt-g" aria-labelledby="lbl-salt unit-salt-g" min="0" step="0.5" oninput="onGramInput('salt')">
+              <span class="form-unit" id="unit-salt-g">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="yeast-type" id="lbl-yeast-type" data-i18n="dj.lbl.yeastType">Tip drojdie</label>
+            <select id="yeast-type" onchange="onYeastTypeChange()">
+                <option value="idy" data-i18n="dj.opt.idy">Drojdie instant (IDY)</option>
+                <option value="ady" selected data-i18n="dj.opt.ady">Drojdie uscată (ADY)</option>
+                <option value="cy" data-i18n="dj.opt.cy">Drojdie proaspătă (CY)</option>
+                <option value="sourdough" data-i18n="dj.opt.sd">Maia naturală</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="yeast" id="yeast-label-text" data-i18n="dj.lbl.yeast">Drojdie</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="yeast" aria-labelledby="yeast-label-text unit-yeast" value="1.4" min="0" step="0.05" oninput="onPctInput('yeast')">
+              <span class="form-unit" id="unit-yeast">%</span>
+              <input type="number" class="num num-grams" id="yeast-g" aria-labelledby="yeast-label-text unit-yeast-g" min="0" step="0.1" oninput="onGramInput('yeast')">
+              <span class="form-unit" id="unit-yeast-g">g</span>
+            </div>
+          </div>
+          <div id="sourdough-extra" style="display:none;">
+          <div class="form-row">
+            <label class="form-label" for="sd-hydration" id="lbl-sd-hydration" data-i18n="dj.lbl.sdHydration">Hidratare maia</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="sd-hydration" value="100" min="50" max="200" step="5" oninput="calculate()">
+              <span class="form-unit">%</span>
+            </div>
+          </div>
+          </div>
+          <button type="button" class="acc-trigger" id="opt-trigger" aria-expanded="false" aria-controls="opt-body" onclick="toggleOptional()">
+            <svg class="chevron" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span data-i18n="dj.optional">Ingrediente opționale</span>
+          </button>
+          <div class="acc-body" id="opt-body">
+          <div class="form-row">
+            <label class="form-label" for="sugar" id="lbl-sugar" data-i18n="dj.lbl.sugar">Zahăr</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="sugar" aria-labelledby="lbl-sugar unit-sugar" value="0" min="0" step="1" oninput="onPctInput('sugar')">
+              <span class="form-unit" id="unit-sugar">%</span>
+              <input type="number" class="num num-grams" id="sugar-g" aria-labelledby="lbl-sugar unit-sugar-g" min="0" step="1" oninput="onGramInput('sugar')">
+              <span class="form-unit" id="unit-sugar-g">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="milk" id="lbl-milk" data-i18n="dj.lbl.milk">Lapte</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="milk" aria-labelledby="lbl-milk unit-milk" value="0" min="0" step="1" oninput="onPctInput('milk')">
+              <span class="form-unit" id="unit-milk">%</span>
+              <input type="number" class="num num-grams" id="milk-g" aria-labelledby="lbl-milk unit-milk-g" min="0" step="1" oninput="onGramInput('milk')">
+              <span class="form-unit" id="unit-milk-g">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="eggs" id="lbl-eggs" data-i18n="dj.lbl.eggs">Ouă</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="eggs" aria-labelledby="lbl-eggs unit-eggs" value="0" min="0" step="1" oninput="onPctInput('eggs')">
+              <span class="form-unit" id="unit-eggs">%</span>
+              <input type="number" class="num num-grams" id="eggs-g" aria-labelledby="lbl-eggs unit-eggs-g" min="0" step="1" oninput="onGramInput('eggs')">
+              <span class="form-unit" id="unit-eggs-g">g</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="fat" id="lbl-fat" data-i18n="dj.lbl.fat">Grăsime</label>
+            <div class="form-ctrl formula-cols">
+              <input type="number" class="num" id="fat" aria-labelledby="lbl-fat unit-fat" value="0" min="0" step="1" oninput="onPctInput('fat')">
+              <span class="form-unit" id="unit-fat">%</span>
+              <input type="number" class="num num-grams" id="fat-g" aria-labelledby="lbl-fat unit-fat-g" min="0" step="1" oninput="onGramInput('fat')">
+              <span class="form-unit" id="unit-fat-g">g</span>
+            </div>
+          </div>
+          </div>
+      </section>
+
+    </div>
+
+    <div class="col">
+      <section class="card" id="card-ferment-simple" style="display:none;">
+        <h2 data-i18n="dj.sf.title">Calculator Drojdie Simplu</h2>
+          <div class="form-row">
+            <div class="form-label">
+              <div class="form-label-text" id="lbl-sf-cold" data-i18n="dj.cold.label">Fermentare la frigider</div>
+              <div class="form-label-hint" data-i18n="dj.cold.hint">Dospire lentă la rece (opțional)</div>
+            </div>
+            <button type="button" class="ill-switch" id="sf-cold-switch" role="switch" aria-checked="false" aria-labelledby="lbl-sf-cold" onclick="toggleSimpleCold()"><span class="ill-switch-handle"></span></button>
+          </div>
+          <div id="sf-cold-col" inert>
+            <h3 id="lbl-fridge" data-i18n="dj.col.fridge">Frigider</h3>
+          <div class="form-row">
+            <label class="form-label" for="sf-cold-temp" id="lbl-sf-cold-temp" data-i18n="dj.lbl.temp">Temp.</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="sf-cold-temp" aria-labelledby="lbl-fridge lbl-sf-cold-temp" value="4" step="1" oninput="calculateSimpleYeast()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="sf-cold-hours" id="lbl-sf-cold-hours" data-i18n="dj.lbl.time">Timp</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="sf-cold-hours" aria-labelledby="lbl-fridge lbl-sf-cold-hours" value="24" min="0" step="1" oninput="calculateSimpleYeast()">
+              <span class="form-unit">h</span>
+            </div>
+          </div>
+          </div>
+          <h3 id="lbl-room" data-i18n="dj.col.room">Cameră</h3>
+          <div class="form-row">
+            <label class="form-label" for="sf-room-temp" id="lbl-sf-room-temp" data-i18n="dj.lbl.temp">Temp.</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="sf-room-temp" aria-labelledby="lbl-room lbl-sf-room-temp" value="22" step="1" oninput="calculateSimpleYeast()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="sf-room-hours" id="lbl-sf-room-hours" data-i18n="dj.lbl.time">Timp</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="sf-room-hours" aria-labelledby="lbl-room lbl-sf-room-hours" value="3" min="0" step="0.5" oninput="calculateSimpleYeast()">
+              <span class="form-unit">h</span>
+            </div>
+          </div>
+          <div class="figures">
+          <div class="figure"><span id="sf-yeast-pct-lbl"></span><strong id="sf-yeast-pct">—</strong></div>
+          <div class="figure"><span id="sf-yeast-g-lbl"></span><strong id="sf-yeast-g">—</strong></div>
+          <div class="figure"><span id="sf-yeast-total-lbl"></span><strong id="sf-yeast-total">—</strong></div>
+          </div>
+          <p class="note" id="sf-ferm-note"></p>
+      </section>
+
+      <section class="card" id="card-ferment" style="display:none;">
+        <h2 data-i18n="dj.fr.title">Fermentare</h2>
+          <div class="tabs" role="group" aria-label="Ce calculezi" data-i18n-aria="dj.fr.modeGroup">
+            <button type="button" class="seg-btn" id="mode-yeast" aria-pressed="true" onclick="setMode('yeast')" data-i18n="dj.fr.modeYeast">Drojdie</button>
+            <button type="button" class="seg-btn" id="mode-time" aria-pressed="false" onclick="setMode('time')" data-i18n="dj.fr.modeTime">Timp</button>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="dough-temp" id="lbl-dough-temp" data-i18n="dj.lbl.doughTemp">Temp. aluat</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="dough-temp" value="21" step="0.5" oninput="calculate()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row" id="row-desired-time" style="display:none;">
+            <label class="form-label" for="desired-time" id="lbl-desired-time" data-i18n="dj.lbl.desiredTime">Timp dorit</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="desired-time" value="4" min="0" step="0.5" oninput="calculate()">
+              <span class="form-unit">h</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label">
+              <div class="form-label-text" id="lbl-cold" data-i18n="dj.lbl.coldProof">Dospire la rece</div>
+            </div>
+            <button type="button" class="ill-switch" id="cold-switch" role="switch" aria-checked="false" aria-labelledby="lbl-cold" onclick="toggleCold()"><span class="ill-switch-handle"></span></button>
+          </div>
+          <div id="cold-params" style="display:none;">
+          <div class="form-row">
+            <label class="form-label" for="fridge-temp" id="lbl-fridge-temp" data-i18n="dj.lbl.fridgeTemp">Temp. frigider</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="fridge-temp" value="6" step="1" oninput="calculate()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="ambient-hours" id="lbl-ambient-hours" data-i18n="dj.lbl.ambientBefore">Ore ambient înainte</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ambient-hours" value="2" min="0" step="0.5" oninput="calculate()">
+              <span class="form-unit">h</span>
+            </div>
+          </div>
+          </div>
+      </section>
+
+      <section class="card" id="card-ddt" style="display:none;">
+        <h2 data-i18n="dj.ddt.title">Calculator DDT</h2>
+          <div class="form-row">
+            <label class="form-label" for="ddt-target" id="lbl-ddt-target" data-i18n="dj.ddt.target">DDT (Țintă)</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ddt-target" value="25" step="1" oninput="calcDDT()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="ddt-air" id="lbl-ddt-air" data-i18n="dj.ddt.air">Temp. aer</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ddt-air" value="22" step="1" oninput="calcDDT()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="ddt-flour" id="lbl-ddt-flour" data-i18n="dj.ddt.flour">Temp. făină</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ddt-flour" value="22" step="1" oninput="calcDDT()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row" id="ddt-row-starter" style="display:none;">
+            <label class="form-label" for="ddt-starter" id="lbl-ddt-starter" data-i18n="dj.ddt.starter">Temp. maia</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ddt-starter" value="22" step="1" oninput="calcDDT()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="ddt-friction" id="lbl-ddt-friction" data-i18n="dj.ddt.friction">Frecare</label>
+            <div class="form-ctrl">
+              <input type="number" class="num" id="ddt-friction" value="5" step="1" oninput="calcDDT()">
+              <span class="form-unit">°C</span>
+            </div>
+          </div>
+          <div class="figures" role="status">
+          <div class="figure"><span data-i18n="dj.ddt.water">Temp. apă necesară</span><strong id="ddt-water">—</strong></div>
+          </div>
+      </section>
+
+      <section class="card" id="card-results">
+        <h2 data-i18n="dj.res.title">Rezultate</h2>
+          <div class="figures">
+          <div class="figure"><span id="res-main-label"></span><strong id="res-main">—</strong></div>
+          <div class="figure"><span id="res-yeast-lbl"></span><strong id="res-yeast-pct">—</strong></div>
+          <div class="figure"><span data-i18n="dj.res.hydration">Hidratare %</span><strong id="res-hydration">—</strong></div>
+          </div>
+          <p class="note" id="cold-info-box"></p>
+        <button type="button" class="btn-print" onclick="printRecipe()"><span data-i18n="common.printRecipe">Printează rețeta</span></button>
+      </section>
+
+      <section class="card" id="card-bp">
+        <h2 data-i18n="dj.bp.title">Procentaj de brutar & Totale</h2>
+        <table class="totals">
+          <thead>
+            <tr><th scope="col" data-i18n="dj.bp.ingredient">Ingredient</th><th scope="col">%</th><th scope="col" data-i18n="dj.bp.amount">Cantitate Totală</th></tr>
+          </thead>
+          <tbody id="bp-body"></tbody>
+        </table>
+      </section>
+
+    </div>
+
+    <div class="answer" role="status">
+      <div class="answer-inner">
+        <p><span id="answer-label"></span><small id="answer-detail"></small></p>
+        <strong id="answer-value">—</strong>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────────────
+       FERMENTATION MODEL — calibrated to the research IDY anchor tables
+       ("The Science and Math of Dough Proofing").
+
+       IDY% = K · h^(−N_TIME) · TF(T)^(−M_TEMP)
+         • TF(T): cardinal-temperature gassing-rate curve (TXCraig1 / Craig
+           Lindberg model, after Gänzle et al. 1998) relative to 25°C —
+           rises to a peak near ~35–40°C and falls to zero at Tmax = 45°C,
+           which a plain Arrhenius/Q10 term cannot capture.
+         • N_TIME ≈ 1.55: time exponent (the inverse yeast↔time law is steeper
+           than 1/t because of the lag phase at low dose).
+         • M_TEMP ≈ 1.04: temperature exponent (≈ "rate × time = fixed extent").
+         • K pinned so 1.0% IDY @ 25°C ≈ 4 h lean proof (research default).
+       Reproduces the 20/25/30°C × 4–72 h anchor table to ~14% mean abs error.
+       ───────────────────────────────────────────────────────────────────── */
+    const CT_A = 0.02645608, CT_B = 2.037020784, CT_C = -0.198964236, CT_TMAX = 45;
+    const REF_TEMP_C = 25;        // reference temperature (TF = 1 here)
+    const N_TIME = 1.548;         // time exponent
+    const M_TEMP = 1.036;         // temperature exponent
+    const K_IDY  = 8.547;         // baseline constant (1% IDY @25°C ≈ 4 h)
+
+    // Cardinal gassing rate; clamp x>0 so T≥45°C (and beyond) stays finite.
+    const cardRate   = T => { const x = Math.max(0.4, CT_TMAX - T); return CT_A * Math.pow(x, CT_B) * Math.exp(CT_C * x); };
+    const tempFactor = T => cardRate(T) / cardRate(REF_TEMP_C);            // gassing rate vs 25°C
+    // Relative rate used to accumulate "equivalent hours at 25°C".
+    const rateRel    = T => Math.max(1e-4, Math.pow(tempFactor(T), M_TEMP / N_TIME));
+
+    // Fridge / cold-retard rate. A dough ball does not reach fridge temp
+    // instantly, so the research cold-ferment table (24 h→0.15%, 48 h→0.08%,
+    // 72 h→0.05% IDY) implies an effective rate far above the steady-state
+    // cardinal value at 4°C. Calibrated to ~0.43 (rel. 25°C) at 4°C with a
+    // mild Q10≈2 sensitivity so a warmer fridge ferments faster (monotonic).
+    const COLD_REF_RATE = 0.43, COLD_REF_TEMP = 4;
+    const fridgeRateRel = T => COLD_REF_RATE * Math.pow(2, (T - COLD_REF_TEMP) / 10);
+
+    // Convert any yeast amount to IDY-equivalent (multiply by this).
+    // Fresh : ADY : IDY ≈ 3 : 1.2 : 1 by weight (research §4 conversion table).
+    const YEAST_TO_IDY = { idy: 1.0, ady: 0.75, cy: 0.33, sourdough: 1.0 };
+    const WET_FRAC = { water: 1.0, milk: 0.87, eggs: 0.73 };
+
+    /* Ingredient (enrichment) multiplier on REQUIRED yeast. Baseline is a lean
+       dough at ~2% salt (already reflected in the anchor calibration), so
+       enrichmentFactor(2,0,0) = 1.0.
+         • Salt — osmotic inhibition. Research CO₂ retention: R(1%)=0.94,
+           R(2%)=0.80, R(4%)=0.30 → factor = 0.80 / R(salt).
+         • Sugar — slight speed-up <5%, osmotic slow-down >5% (≈+28% at ~25%).
+         • Fat — coats yeast/gluten, +10–50% for enriched doughs. */
+    function enrichmentFactor(saltPct, sugarPct, fatPct) {
+      const s = saltPct;
+      let R;
+      if (s <= 1)      R = 1.00 - 0.06 * s;            // 0%→1.00, 1%→0.94
+      else if (s <= 2) R = 0.94 - 0.14 * (s - 1);      // →0.80
+      else if (s <= 4) R = 0.80 - 0.25 * (s - 2);      // →0.30
+      else             R = Math.max(0.12, 0.30 - 0.05 * (s - 4));
+      const saltF  = 0.80 / R;
+      const sugarF = sugarPct <= 5 ? 1 - 0.008 * sugarPct : 1 + 0.014 * (sugarPct - 5);
+      const fatF   = 1 + 0.02 * fatPct;
+      return Math.max(0.5, Math.min(4, saltF * sugarF * fatF));
+    }
+
+    let complexity = 'simple', currentMode = 'yeast', coldOn = false;
+    let simpleColdOn = false;
+    let recipeRows = [], proofingPlan = null;
+    let _sfLock = false; // guard against recursive calculateSimpleYeast ↔ calculate calls
+
+    const ADY_LAG_H = 0.25; // 15-min activation lag for active dry yeast
+    const YEAST_SHORT_LABELS = { idy: 'IDY', ady: 'ADY', cy: 'CY' };
+
+    const STARTING_YEAST_PCT = { sourdough: 30, cy: 3, ady: 1.4, idy: 1 };
+
+    function readNumber(id, valueWhenEmpty) {
+      const field = document.getElementById(id);
+      const typed = parseFloat(field.value);
+      if (isNaN(typed)) return valueWhenEmpty ?? parseFloat(field.defaultValue);
+      return field.min === '' ? typed : Math.max(parseFloat(field.min), typed);
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      const shown = i18n.decimal(text);
+      if (el.textContent !== shown) el.textContent = shown;
+    }
+
+    function setComplexity(lvl) {
+      complexity = lvl;
+      document.getElementById('lvl-simple').setAttribute('aria-pressed', lvl === 'simple');
+      document.getElementById('lvl-advanced').setAttribute('aria-pressed', lvl === 'advanced');
+      document.getElementById('card-ferment-simple').style.display = lvl === 'simple' ? 'block' : 'none';
+      document.getElementById('card-ferment').style.display = lvl === 'advanced' ? 'block' : 'none';
+      document.getElementById('card-ddt').style.display = lvl === 'advanced' ? 'block' : 'none';
+      if (lvl === 'advanced') {
+        setMode(currentMode);
+        return;
+      }
+      // In simple mode yeast is auto-calculated — mark both fields read-only
+      setYeastReadonly(document.getElementById('yeast-type').value !== 'sourdough');
+      calculateSimpleYeast();
+    }
+
+    // Keep the yeast % and grams fields' editability in sync.
+    function setYeastReadonly(ro) {
+      document.getElementById('yeast').readOnly = ro;
+      const g = document.getElementById('yeast-g');
+      if (g) g.readOnly = ro;
+    }
+
+    function setMode(m) {
+      currentMode = m;
+      document.getElementById('mode-time').setAttribute('aria-pressed', m === 'time');
+      document.getElementById('mode-yeast').setAttribute('aria-pressed', m === 'yeast');
+      document.getElementById('row-desired-time').style.display = m === 'yeast' ? 'flex' : 'none';
+      setYeastReadonly(m === 'yeast');
+      calculate();
+    }
+
+    function changeLoafCount(delta) {
+      const el = document.getElementById('loaf-count');
+      el.value = Math.min(Number(el.max), Math.max(1, (parseInt(el.value) || 1) + delta));
+      calculate();
+    }
+
+    function toggleCold() {
+      coldOn = !coldOn;
+      document.getElementById('cold-switch').setAttribute('aria-checked', coldOn);
+      document.getElementById('cold-params').style.display = coldOn ? 'block' : 'none';
+      calculate();
+    }
+
+    function toggleSimpleCold() {
+      simpleColdOn = !simpleColdOn;
+      document.getElementById('sf-cold-switch').setAttribute('aria-checked', simpleColdOn);
+      document.getElementById('sf-cold-col').inert = !simpleColdOn;
+      calculateSimpleYeast();
+    }
+
+    function calculateSimpleYeast() {
+      if (_sfLock) return;
+      const type = document.getElementById('yeast-type').value;
+      if (type === 'sourdough') {
+        setText('sf-yeast-pct', '—'); setText('sf-yeast-g', '—'); setText('sf-yeast-total', '—');
+        setText('sf-ferm-note', i18n.t('dj.sdNote'));
+        // Still refresh results/table with the user-entered maia % (guarded against recursion)
+        _sfLock = true; calculate(); _sfLock = false;
+        return;
+      }
+
+      const flourB = readNumber('flour', 0);
+      const saltPct = readNumber('salt', 0);
+      const sugarPct = readNumber('sugar', 0);
+      const fatPct = readNumber('fat', 0);
+      const count = Math.trunc(readNumber('loaf-count'));
+      const roomTemp = readNumber('sf-room-temp');
+      const roomHours = readNumber('sf-room-hours');
+      const coldTemp = readNumber('sf-cold-temp');
+      const coldHours = readNumber('sf-cold-hours');
+
+      // ADY loses ~15 min of effective room time during activation/rehydration
+      const effectiveRoom = (type === 'ady') ? Math.max(0, roomHours - ADY_LAG_H) : roomHours;
+
+      // Equivalent hours at 25°C: room stage uses the cardinal rate, the cold
+      // stage the calibrated fridge rate (see model header).
+      let equivHours = effectiveRoom * rateRel(roomTemp);
+      if (simpleColdOn) equivHours += coldHours * fridgeRateRel(coldTemp);
+      const hasProofingTime = equivHours > 0;
+      if (hasProofingTime) equivHours = Math.max(0.3, equivHours);
+
+      // Ingredient enrichment (salt/sugar/fat), inputs already % of flour
+      const enrich = enrichmentFactor(saltPct, sugarPct, fatPct);
+
+      const idyPct     = idyFromEquivHours(equivHours, enrich);
+      const pctConv    = idyPct / YEAST_TO_IDY[type];   // % of flour, in selected yeast type
+      const yeastGConv = pctConv / 100 * flourB;
+      const short      = YEAST_SHORT_LABELS[type];
+
+      setText('sf-yeast-pct', pctConv.toFixed(2) + '%');
+      setText('sf-yeast-pct-lbl', i18n.f('dj.pctFlour', { s: short }));
+      setText('sf-yeast-g', yeastGConv.toFixed(1) + ' g');
+      setText('sf-yeast-total', (yeastGConv * count).toFixed(1) + ' g');
+      setText('sf-yeast-g-lbl', i18n.f('dj.gPerLoaf', { s: short }));
+      setText('sf-yeast-total-lbl', i18n.f('dj.gTotal', { s: short }));
+
+      let note = i18n.f('dj.equivNote', { t: REF_TEMP_C, h: equivHours.toFixed(1) });
+      if (type === 'ady') note += '  ·  ' + i18n.t('dj.adyLag');
+      if (Math.abs(enrich - 1) > 0.02) note += '  ·  ' + i18n.f('dj.ingFactor', { f: enrich.toFixed(2) });
+      setText('sf-ferm-note', hasProofingTime ? note : i18n.t('common.needTime'));
+
+      // Auto-fill the yeast input (as % of flour) and run full calculate()
+      _sfLock = true;
+      document.getElementById('yeast').value = pctConv.toFixed(2);
+      calculate();
+      _sfLock = false;
+    }
+
+    function toggleOptional() {
+      const isOpen = document.getElementById('opt-body').classList.toggle('open');
+      document.getElementById('opt-trigger').setAttribute('aria-expanded', isOpen);
+    }
+
+    function onYeastTypeChange() {
+      const type = document.getElementById('yeast-type').value;
+      document.getElementById('yeast-label-text').textContent = i18n.t(type === 'sourdough' ? 'ing.starter' : 'dj.lbl.yeast');
+      document.getElementById('sourdough-extra').style.display = type === 'sourdough' ? 'block' : 'none';
+      document.getElementById('ddt-row-starter').style.display = type === 'sourdough' ? 'flex' : 'none';
+      const isYeastTyped = complexity === 'simple' ? type === 'sourdough' : currentMode === 'time';
+      if (isYeastTyped) document.getElementById('yeast').value = STARTING_YEAST_PCT[type];
+      setYeastReadonly(!isYeastTyped);
+      if (complexity === 'simple') calculateSimpleYeast();
+      else calculate();
+    }
+
+    function equivHoursAt25(totalHours, doughTemp, cold) {
+      if (!cold) return totalHours * rateRel(doughTemp);
+      const ambientHours = Math.min(totalHours, cold.ambientHours);
+      return ambientHours * rateRel(doughTemp) + (totalHours - ambientHours) * fridgeRateRel(cold.fridgeTemp);
+    }
+
+    function hoursToReach(equivHours, doughTemp, cold) {
+      const doughRate = rateRel(doughTemp);
+      if (!cold || equivHours <= cold.ambientHours * doughRate) return equivHours / doughRate;
+      return cold.ambientHours + (equivHours - cold.ambientHours * doughRate) / fridgeRateRel(cold.fridgeTemp);
+    }
+
+    const equivHoursForIdy = (idyPct, e) => idyPct <= 0 ? Infinity : Math.pow(K_IDY * (e || 1) / idyPct, 1 / N_TIME);
+
+    function splitProofing(totalHours, cold) {
+      const ambientHours = cold ? Math.min(totalHours, cold.ambientHours) : totalHours;
+      return { ambientHours, fridgeHours: totalHours - ambientHours };
+    }
+
+    function describeColdStages(totalHours, doughTemp, cold) {
+      if (!cold || !isFinite(totalHours)) return '';
+      const { ambientHours, fridgeHours } = splitProofing(totalHours, cold);
+      return i18n.f('dj.coldStages', {
+        a: ambientHours.toFixed(1), t: doughTemp, c: fridgeHours.toFixed(1), f: cold.fridgeTemp
+      });
+    }
+
+    // IDY% for a given number of "equivalent hours at 25°C" (two-stage ferments).
+    const idyFromEquivHours = (heq, e) => heq <= 0 ? 0 : K_IDY * (e || 1) * Math.pow(heq, -N_TIME);
+
+    // All non-flour ingredients are entered as baker's percentages (% of flour).
+    const pctToG = (pct, flour) => pct / 100 * flour;
+
+    // ── Dual %/gram inputs ──────────────────────────────────────────────
+    // Each ingredient has a percentage field (id=name) and a grams field
+    // (id=name-g). % is the source of truth; grams are derived from flour.
+    const DUAL_FIELDS = ['water', 'salt', 'yeast', 'sugar', 'milk', 'eggs', 'fat'];
+    const fmtG = grams => +grams.toFixed(1);
+
+    // Write a value into a field unless the user is currently editing it.
+    function setFieldUnfocused(id, val) {
+      const el = document.getElementById(id);
+      if (el && document.activeElement !== el) el.value = val;
+    }
+
+    // Editing the % field → recompute everything (grams written by calculate()).
+    function onPctInput(name) { calculate(); }
+
+    // Editing the grams field → derive % from current flour, then recompute.
+    function onGramInput(name) {
+      const flour = readNumber('flour', 0);
+      const grams = readNumber(name + '-g', 0);
+      const pct = flour > 0 ? grams / flour * 100 : 0;
+      const pctEl = document.getElementById(name);
+      if (pctEl) pctEl.value = +pct.toFixed(2);
+      calculate();
+    }
+
+    function calculate() {
+      const count = Math.trunc(readNumber('loaf-count'));
+      const flourB = readNumber('flour', 0);
+      const waterPct = readNumber('water', 0);
+      const saltPct = readNumber('salt', 0);
+      const yeastPct = readNumber('yeast', 0);
+      const sugarPct = readNumber('sugar', 0);
+      const milkPct = readNumber('milk', 0);
+      const eggsPct = readNumber('eggs', 0);
+      const fatPct = readNumber('fat', 0);
+      const tc = readNumber('dough-temp'), type = document.getElementById('yeast-type').value;
+      const cold = coldOn ? { ambientHours: readNumber('ambient-hours'), fridgeTemp: readNumber('fridge-temp') } : null;
+
+      // Derive grams (per loaf) from percentages
+      const waterB = pctToG(waterPct, flourB), saltB = pctToG(saltPct, flourB);
+      const yeastB = pctToG(yeastPct, flourB), sugarB = pctToG(sugarPct, flourB);
+      const milkB = pctToG(milkPct, flourB), eggsB = pctToG(eggsPct, flourB);
+      const fatB = pctToG(fatPct, flourB);
+
+      let effF = flourB, effW = waterB, idyEq;
+      if (type === 'sourdough') {
+        const h = readNumber('sd-hydration') / 100;
+        const f = yeastB / (1 + h); effF += f; effW += (yeastB - f); idyEq = yeastB / 100 * 6;
+      } else { idyEq = yeastB * YEAST_TO_IDY[type]; }
+
+      // Ingredient enrichment (salt/sugar/fat) — applied in scientific mode
+      const enrich = complexity === 'advanced' ? enrichmentFactor(saltPct, sugarPct, fatPct) : 1;
+
+      const idyPct = effF > 0 ? idyEq / effF * 100 : 0;
+      const hydPct = effF > 0 ? (effW + milkB * 0.87 + eggsB * 0.73) / effF * 100 : 0;
+
+      if (complexity === 'advanced') {
+        if (currentMode === 'time') {
+          const time = hoursToReach(equivHoursForIdy(idyPct, enrich), tc, cold);
+          if (!isFinite(time)) {
+            setText('res-main', '—');
+          } else {
+            let hrs = Math.floor(time), mins = Math.round((time - hrs) * 60);
+            if (mins === 60) { hrs += 1; mins = 0; }   // avoid "3h 60m"
+            setText('res-main', `${hrs}h ${mins}m`);
+          }
+          setText('res-main-label', i18n.t('dj.res.time'));
+          setText('cold-info-box', describeColdStages(time, tc, cold));
+          proofingPlan = { totalHours: time, doughTemp: tc, cold };
+        } else {
+          const h = readNumber('desired-time');
+          proofingPlan = { totalHours: h, doughTemp: tc, cold };
+          const p = idyFromEquivHours(equivHoursAt25(h, tc, cold), enrich);
+          const g = type === 'sourdough' ? (p / 100 * effF) / 0.06 : (p / 100 * effF) / YEAST_TO_IDY[type];
+          const gPct = flourB > 0 ? g / flourB * 100 : 0;
+          document.getElementById('yeast').value = gPct.toFixed(2);
+          setText('res-main', pctToG(readNumber('yeast', 0), flourB).toFixed(1) + ' g');
+          setText('res-main-label', i18n.t('dj.res.yeastAmt'));
+          setText('cold-info-box', h > 0 ? describeColdStages(h, tc, cold) : i18n.t('common.needTime'));
+        }
+      } else {
+        // waterB (not effW) — starter weight is already counted in full via yeastB
+        setText('res-main', ((flourB + waterB + saltB + sugarB + milkB + eggsB + fatB + yeastB) * count).toFixed(0) + ' g');
+        setText('res-main-label', i18n.t('dj.res.totalLabel'));
+        setText('cold-info-box', '');
+      }
+
+      const finalYeastPct = readNumber('yeast', 0);
+      const finalYeastG = pctToG(finalYeastPct, flourB);
+      setText('res-yeast-pct', finalYeastPct.toFixed(2) + '%');
+      setText('res-yeast-lbl', i18n.t(type === 'sourdough' ? 'ing.starter' : 'ing.yeast') + ' %');
+      setText('res-hydration', hydPct.toFixed(1) + '%');
+
+      // Sync the grams field of each ingredient (per loaf), leaving whichever
+      // field the user is actively editing untouched.
+      setFieldUnfocused('water-g', fmtG(waterB)); setFieldUnfocused('salt-g', fmtG(saltB));
+      setFieldUnfocused('yeast-g', fmtG(finalYeastG)); setFieldUnfocused('sugar-g', fmtG(sugarB));
+      setFieldUnfocused('milk-g', fmtG(milkB)); setFieldUnfocused('eggs-g', fmtG(eggsB));
+      setFieldUnfocused('fat-g', fmtG(fatB));
+
+      recipeRows = [
+        { key: 'flour', name: i18n.t('ing.flour'), grams: flourB * count, pct: 100 },
+        { key: 'water', name: i18n.t('ing.water'), grams: waterB * count, pct: waterPct },
+        { key: 'salt', name: i18n.t('ing.salt'), grams: saltB * count, pct: saltPct },
+        { key: 'yeast', name: i18n.t(type === 'sourdough' ? 'ing.starter' : 'ing.yeast'), grams: finalYeastG * count, pct: finalYeastPct }
+      ];
+      if (sugarPct > 0) recipeRows.push({ key: 'sugar', name: i18n.t('ing.sugar'), grams: sugarB * count, pct: sugarPct });
+      if (milkPct > 0) recipeRows.push({ key: 'milk', name: i18n.t('ing.milk'), grams: milkB * count, pct: milkPct });
+      if (eggsPct > 0) recipeRows.push({ key: 'eggs', name: i18n.t('ing.eggs'), grams: eggsB * count, pct: eggsPct });
+      if (fatPct > 0) recipeRows.push({ key: 'fat', name: i18n.t('ing.fat'), grams: fatB * count, pct: fatPct });
+
+      document.getElementById('bp-body').innerHTML = recipeRows.map(r => `<tr><th scope="row">${r.name}</th><td>${i18n.decimal(r.pct.toFixed(1))}</td><td>${i18n.decimal(r.grams.toFixed(1))} g</td></tr>`).join('');
+      calcDDT();
+      showAnswer(count, finalYeastG, finalYeastPct);
+
+      // In simple mode, keep the fermentation panel in sync with any ingredient/count changes
+      if (complexity === 'simple' && !_sfLock) {
+        calculateSimpleYeast();
+      }
+    }
+
+    function readSimpleStages() {
+      const stages = [{ place: 'room', name: i18n.t('dj.col.room'), hours: readNumber('sf-room-hours'), tempC: readNumber('sf-room-temp') }];
+      if (simpleColdOn) stages.unshift({ place: 'fridge', name: i18n.t('dj.col.fridge'), hours: readNumber('sf-cold-hours'), tempC: readNumber('sf-cold-temp') });
+      return stages;
+    }
+
+    function readScientificStages() {
+      const { totalHours, doughTemp, cold } = proofingPlan;
+      const { ambientHours, fridgeHours } = splitProofing(totalHours, cold);
+      return [
+        { place: 'room', name: i18n.t('dj.col.room'), hours: ambientHours, tempC: doughTemp },
+        { place: 'fridge', name: i18n.t('dj.col.fridge'), hours: fridgeHours, tempC: cold?.fridgeTemp }
+      ];
+    }
+
+    function buildRecipe() {
+      const type = document.getElementById('yeast-type').value;
+      const count = Math.trunc(readNumber('loaf-count'));
+      const isScientific = complexity === 'advanced';
+      const isUntimedStarter = type === 'sourdough' && !isScientific;
+      const gramsPerLoaf = recipeRows.reduce((sum, row) => sum + row.grams, 0) / count;
+      const summary = [
+        `${count > 1 ? count + ' × ' : ''}${formatGrams(gramsPerLoaf)} ${i18n.t('cz.sum.dough').toLowerCase()}`,
+        i18n.f('dj.sheet.hydration', { h: document.getElementById('res-hydration').textContent })
+      ];
+      if (isScientific) summary.push(i18n.f('dj.sheet.waterTemp', { t: document.getElementById('ddt-water').textContent }));
+      const rows = recipeRows.map(row => ({
+        ...row,
+        name: row.key === 'yeast' && type !== 'sourdough' ? `${row.name} (${YEAST_SHORT_LABELS[type]})` : row.name,
+        share: `${+row.pct.toFixed(2)}%`
+      }));
+      return {
+        title: i18n.t('dj.sheet.title'),
+        summary,
+        groups: [{ name: i18n.t('dj.ing.title'), tint: '#FFF6E0', rows }],
+        stages: isUntimedStarter ? [] : isScientific ? readScientificStages() : readSimpleStages(),
+        note: isUntimedStarter ? i18n.t('dj.sdNote') : ''
+      };
+    }
+
+    function showAnswer(count, yeastGrams, yeastPct) {
+      const yeastName = i18n.t(document.getElementById('yeast-type').selectedOptions[0].dataset.i18n);
+      const isYeastCalculated = document.getElementById('yeast').readOnly;
+      const isTimeAnswer = complexity === 'advanced' && currentMode === 'time';
+      if (isTimeAnswer) {
+        setText('answer-label', i18n.t('dj.res.time'));
+        setText('answer-detail', `${yeastName}, ${formatGrams(yeastGrams * count)}`);
+        setText('answer-value', document.getElementById('res-main').textContent);
+        return;
+      }
+      if (isYeastCalculated && yeastPct === 0) {
+        setText('answer-label', yeastName);
+        setText('answer-detail', i18n.t('common.needTime'));
+        setText('answer-value', '—');
+        return;
+      }
+      const perLoaf = count > 1 ? `, ${count} × ${formatGrams(yeastGrams)}` : '';
+      setText('answer-label', yeastName);
+      setText('answer-detail', `${+yeastPct.toFixed(2)}%${perLoaf}`);
+      setText('answer-value', `${(yeastGrams * count).toFixed(1)} g`);
+    }
+
+    function calcDDT() {
+      const isSd = document.getElementById('yeast-type').value === 'sourdough';
+      const tgt = readNumber('ddt-target');
+      const air = readNumber('ddt-air'), fl = readNumber('ddt-flour'), fr = readNumber('ddt-friction');
+      const wt = isSd ? tgt * 4 - (air + fl + readNumber('ddt-starter') + fr) : tgt * 3 - (air + fl + fr);
+      setText('ddt-water', wt.toFixed(1) + '°C');
+    }
+
+    document.addEventListener('change', ({ target }) => {
+      const isBelowMinimum = target.type === 'number' && target.min !== '' && target.value !== ''
+        && parseFloat(target.value) < parseFloat(target.min);
+      if (!isBelowMinimum) return;
+      target.value = target.min;
+      target.dispatchEvent(new Event('input'));
+    });
+
+    setComplexity('simple'); // also calls calculateSimpleYeast() on init
+
+    // Re-localize JS-generated text when the language switches
+    if (window.i18n) i18n.onChange(function () {
+      const type = document.getElementById('yeast-type').value;
+      document.getElementById('yeast-label-text').textContent = i18n.t(type === 'sourdough' ? 'ing.starter' : 'dj.lbl.yeast');
+      if (complexity === 'simple') calculateSimpleYeast(); else calculate();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => { }); });
+    }
+  </script>
+</body>
+
+</html>
