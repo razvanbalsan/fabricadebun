@@ -399,9 +399,11 @@ button {
 
 .form-ctrl:not(.formula-cols) .form-unit {
   min-width: 24px;
+  text-align: right;
 }
 
-.formula-cols .form-unit {
+.formula-cols .form-unit,
+.acc-head .form-unit {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -441,7 +443,7 @@ button {
 }
 
 .formula-cols .num:not(.num-grams) {
-  padding-top: 7px;
+  padding-top: 6px;
 }
 
 .formula-cols .num-fixed {
@@ -471,8 +473,12 @@ button {
   border-bottom-color: transparent;
 }
 
-.is-editing {
+.is-editing > .form-ctrl {
   min-height: 74px;
+  padding-top: 14px;
+}
+
+.is-editing {
   background: var(--marker);
   border-top-color: var(--ink);
 }
@@ -483,6 +489,10 @@ button {
 
 .is-editing .num.num-grams {
   font-size: 46px;
+}
+
+.is-editing .formula-cols .num:not(.num-grams) {
+  padding-top: 13px;
 }
 
 .is-editing .form-unit,
@@ -496,17 +506,13 @@ button {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   flex-basis: 100%;
-  padding: 6px 0 14px;
+  padding: 12px 0 14px;
   animation: stepper-open .2s var(--ease);
 }
 
 @keyframes stepper-open {
   from {
-    clip-path: inset(0 0 100%);
-  }
-
-  to {
-    clip-path: inset(0);
+    opacity: 0;
   }
 }
 
@@ -556,6 +562,17 @@ select {
   font-size: 35px;
   font-weight: 700;
   text-align: center;
+}
+
+[aria-disabled="true"]:is(.stepper button, .counter button) {
+  background: var(--rule);
+  color: var(--ink-2);
+  cursor: default;
+  transform: none;
+}
+
+#card-loaf-counter {
+  border-top: 0;
 }
 
 .form-row:has(> .counter) {
@@ -704,7 +721,7 @@ select {
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: 14px 12px;
   padding: 14px var(--gutter) 4px;
   border-top: 2px solid var(--ink);

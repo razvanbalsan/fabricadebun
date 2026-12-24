@@ -85,7 +85,7 @@
             </button>
             <div class="form-ctrl">
               <span class="base-word" id="acc-dough-base" data-i18n="cz.base">Bază</span>
-              <input type="number" class="num" id="base-dough-target" aria-labelledby="acc-dough-name acc-dough-base" value="500" min="100" max="2000" step="10" oninput="onBaseTargetChange('dough')" />
+              <input type="number" class="num num-grams" id="base-dough-target" aria-labelledby="acc-dough-name acc-dough-base" value="500" min="100" max="2000" step="10" oninput="onBaseTargetChange('dough')" />
               <span class="form-unit">g</span>
             </div>
           </div>
@@ -104,7 +104,7 @@
             </button>
             <div class="form-ctrl">
               <span class="base-word" id="acc-mac-base" data-i18n="cz.base">Bază</span>
-              <input type="number" class="num" id="base-mac-target" aria-labelledby="acc-mac-name acc-mac-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('mac')" />
+              <input type="number" class="num num-grams" id="base-mac-target" aria-labelledby="acc-mac-name acc-mac-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('mac')" />
               <span class="form-unit">g</span>
             </div>
           </div>
@@ -123,7 +123,7 @@
             </button>
             <div class="form-ctrl">
               <span class="base-word" id="acc-nuca-base" data-i18n="cz.base">Bază</span>
-              <input type="number" class="num" id="base-nuca-target" aria-labelledby="acc-nuca-name acc-nuca-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('nuca')" />
+              <input type="number" class="num num-grams" id="base-nuca-target" aria-labelledby="acc-nuca-name acc-nuca-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('nuca')" />
               <span class="form-unit">g</span>
             </div>
           </div>
@@ -142,7 +142,7 @@
             </button>
             <div class="form-ctrl">
               <span class="base-word" id="acc-rahat-base" data-i18n="cz.base">Bază</span>
-              <input type="number" class="num" id="base-rahat-target" aria-labelledby="acc-rahat-name acc-rahat-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('rahat')" />
+              <input type="number" class="num num-grams" id="base-rahat-target" aria-labelledby="acc-rahat-name acc-rahat-base" value="300" min="50" max="1000" step="10" oninput="onBaseTargetChange('rahat')" />
               <span class="form-unit">g</span>
             </div>
           </div>
@@ -393,7 +393,7 @@
 
     function changeCount(type, delta) {
       const el = document.getElementById('cnt-' + type);
-      el.value = Math.max(0, (parseInt(el.value) || 0) + delta);
+      el.value = Math.min(Number(el.max), Math.max(0, (parseInt(el.value) || 0) + delta));
       onCountChange();
     }
 

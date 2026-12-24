@@ -1,6 +1,7 @@
 /*
  * row-stepper.js
  * Turns the formula row being edited into the marked row with large minus and plus buttons.
+ * Also shows when a − or + button, here or in a .counter, has reached its limit.
  * Usage: load after i18n.js. Applies to every .form-row and .acc-head that holds an editable number field.
  */
 (() => {
@@ -21,6 +22,17 @@
     return grams >= 10 ? 1 : 0.1;
   }
 
+  function showLimits(field, [minusButton, plusButton]) {
+    minusButton.ariaDisabled = field.min !== '' && Number(field.value) <= Number(field.min);
+    plusButton.ariaDisabled = field.max !== '' && Number(field.value) >= Number(field.max);
+  }
+
+  function showCounterLimits() {
+    for (const counter of document.querySelectorAll('.counter')) {
+      showLimits(counter.querySelector('input'), counter.querySelectorAll('button'));
+    }
+  }
+
   const stepOf = field => Number(field.step) || gramStep(Number(field.value));
 
   function labelButtons(field) {
@@ -31,6 +43,7 @@
       button.textContent = `${button.dataset.direction === '1' ? '+' : '−'} ${amount}`;
       button.setAttribute('aria-label', `${button.textContent} ${rowName}`);
     }
+    showLimits(field, stepper.children);
   }
 
   function markRow(row) {
@@ -80,12 +93,15 @@
 
   document.addEventListener('change', unmarkLockedRow);
 
-  document.addEventListener('click', ({ target }) => {
+  document.addEventListener('click', event => {
+    const { target } = event;
     unmarkLockedRow();
+    showCounterLimits();
     if (target.closest('button, select, .counter')) return;
     const row = target.closest(ROW);
-    if (editableField(row)) markRow(row);
-    else unmarkRow();
+    if (!editableField(row)) return unmarkRow();
+    if (isTouch.matches && target.closest('label')) event.preventDefault();
+    markRow(row);
   });
 
   document.addEventListener('focusin', ({ target }) => {
@@ -93,7 +109,10 @@
     if (!isPointerDown && target.matches(EDITABLE) && editableField(row)) markRow(row);
   });
 
+  document.addEventListener('DOMContentLoaded', showCounterLimits);
+
   document.addEventListener('input', ({ target }) => {
+    showCounterLimits();
     if (markedRow && target === editableField(markedRow)) labelButtons(target);
   });
 

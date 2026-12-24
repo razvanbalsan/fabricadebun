@@ -104,7 +104,7 @@
           <div id="sourdough-extra" style="display:none;">
           <div class="form-row">
             <label class="form-label" for="sd-hydration" id="lbl-sd-hydration" data-i18n="dj.lbl.sdHydration">Hidratare maia</label>
-            <div class="form-ctrl">
+            <div class="form-ctrl formula-cols">
               <input type="number" class="num" id="sd-hydration" value="100" min="50" max="200" step="5" oninput="calculate()">
               <span class="form-unit">%</span>
             </div>
@@ -442,7 +442,7 @@
 
     function changeLoafCount(delta) {
       const el = document.getElementById('loaf-count');
-      el.value = Math.max(1, (parseInt(el.value) || 1) + delta);
+      el.value = Math.min(Number(el.max), Math.max(1, (parseInt(el.value) || 1) + delta));
       calculate();
     }
 

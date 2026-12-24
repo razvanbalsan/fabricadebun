@@ -1,5 +1,5 @@
 // ── Fabrica de Bun — Service Worker ──────────────────────────────
-const CACHE_NAME = 'fabricadebun-v11';
+const CACHE_NAME = 'fabricadebun-v12';
 
 const PRECACHE_URLS = [
   './',

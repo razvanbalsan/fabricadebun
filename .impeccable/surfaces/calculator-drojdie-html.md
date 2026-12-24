@@ -8,6 +8,8 @@ related_targets: ["index.html","cozonac-calculator.html"]
 Mode: operate. Covers the home page and both calculators.
 Audience and job: keen hobby bakers adjusting a formula mid-bake, at arm's length, with floury hands.
 Constraints: sections keep their order; vanilla HTML/CSS/JS; offline; Romanian and English; calculations unchanged.
+User decision: the pinned yeast answer belongs to the yeast calculator only. In the cozonac calculator every ingredient is equally important, so it has no pinned answer.
+User decision: the printed recipe stays colourful, with its own ingredient colours.
 Chosen by the user on the decision page: Baker's Formula (`.impeccable/mocks/decision/formula.html`).
 
 ## Direction contract
