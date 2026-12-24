@@ -10,7 +10,7 @@ There is no build step, package manager, linter or test suite. Open `index.html`
 
     python3 -m http.server
 
-Deployment is static hosting of the files as they are.
+Pushing to `main` deploys to https://fabricadebun.ro through Cloudflare Workers Builds (Worker `fabricadebun`, configured in `wrangler.jsonc`). Every file in the repo is published unless `.assetsignore` excludes it. `html_handling` is `none` because the service worker precaches `.html` URLs and cannot serve redirected responses to navigations; `_redirects` therefore maps `/` to `index.html`.
 
 Validate changes manually: edge-case inputs, both languages, print preview (Cmd+P), and offline mode in DevTools. The cozonac calculator can be compared with its prototype, `calcul cozonaci.xlsx`.
 

@@ -1,0 +1,8 @@
+{
+  "name": "fabricadebun",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "html_handling": "none"
+  }
+}

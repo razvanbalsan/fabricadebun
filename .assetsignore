@@ -1,0 +1,10 @@
+.git
+.github
+.claude
+.wrangler
+.gitignore
+.DS_Store
+LICENSE
+*.md
+*.xlsx
+wrangler.jsonc
